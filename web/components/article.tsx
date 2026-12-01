@@ -74,6 +74,8 @@ const components: PortableTextComponents = {
 };
 export function articleMetadata(post: Post): Metadata {
   const url = siteURL + articlePath(post);
+  const title = post.seoTitle || post.title;
+  const brand = post.language === "fa" ? "مهدی اسلامی" : "Mehdi Eslami";
   const alternates: Record<string, string> = { [post.language]: url };
   const translated =
     post.translation &&
@@ -85,7 +87,7 @@ export function articleMetadata(post: Post): Metadata {
   if (translated)
     alternates[translated.language] = siteURL + articlePath(translated);
   return {
-    title: post.seoTitle || post.title,
+    title: title.endsWith(brand) ? { absolute: title } : title,
     description: post.seoDescription || post.excerpt,
     alternates: { canonical: url, languages: alternates },
     openGraph: {
