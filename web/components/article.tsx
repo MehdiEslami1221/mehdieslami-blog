@@ -8,6 +8,7 @@ import {
   asset,
   siteURL,
   homePath,
+  portfolioURL,
   dateLabel,
   number,
   categoryLabel,
@@ -73,6 +74,8 @@ const components: PortableTextComponents = {
 };
 export function articleMetadata(post: Post): Metadata {
   const url = siteURL + articlePath(post);
+  const title = post.seoTitle || post.title;
+  const brand = post.language === "fa" ? "مهدی اسلامی" : "Mehdi Eslami";
   const alternates: Record<string, string> = { [post.language]: url };
   const translated =
     post.translation &&
@@ -84,7 +87,7 @@ export function articleMetadata(post: Post): Metadata {
   if (translated)
     alternates[translated.language] = siteURL + articlePath(translated);
   return {
-    title: post.seoTitle || post.title,
+    title: title.endsWith(brand) ? { absolute: title } : title,
     description: post.seoDescription || post.excerpt,
     alternates: { canonical: url, languages: alternates },
     openGraph: {
@@ -111,6 +114,22 @@ export function articleMetadata(post: Post): Metadata {
 export function Article({ post }: { post: Post }) {
   const lang = post.language,
     fa = lang === "fa";
+  const related = posts
+    .filter((other) => other.language === lang && other._id !== post._id)
+    .map((other) => ({
+      post: other,
+      score:
+        Number(
+          Boolean(post.category && other.category?.slug === post.category.slug),
+        ) + other.tags.filter((tag) => post.tags.includes(tag)).length,
+    }))
+    .filter(({ score }) => score > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        Date.parse(b.post.publishedAt) - Date.parse(a.post.publishedAt),
+    )
+    .slice(0, 2);
   const headings = post.body
     .filter((b) => b._type === "block" && ["h2", "h3"].includes(b.style || ""))
     .map((b) => ({
@@ -198,6 +217,20 @@ export function Article({ post }: { post: Post }) {
                 <span key={tag}>#{tag}</span>
               ))}
             </div>
+            {related.length > 0 && (
+              <nav className="related-reading" aria-labelledby="related-title">
+                <h2 id="related-title">
+                  {fa ? "نوشته‌های مرتبط" : "Related reading"}
+                </h2>
+                <ul>
+                  {related.map(({ post: other }) => (
+                    <li key={other._id}>
+                      <Link href={articlePath(other)}>{other.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
             <div className="article-end">
               <span>✳</span>
               <p>
@@ -233,7 +266,7 @@ export function Article({ post }: { post: Post }) {
                 ))}
               </nav>
             )}
-            <a className="toc-contact" href="https://mehdieslami.ir/#contact">
+            <a className="toc-contact" href={portfolioURL(lang) + "#contact"}>
               {fa ? "دربارهٔ یک پروژه صحبت کنیم" : "Let’s talk about a project"}
               <Icon name="external" width="16" />
             </a>

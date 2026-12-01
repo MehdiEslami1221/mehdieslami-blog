@@ -2,7 +2,13 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { asset, homePath, siteURL, type Lang } from "@/lib/content";
+import {
+  asset,
+  homePath,
+  portfolioURL,
+  siteURL,
+  type Lang,
+} from "@/lib/content";
 import { Icon } from "./icons";
 import "../app/globals.css";
 const persianFont = localFont({
@@ -24,7 +30,10 @@ export function metadataFor(lang: Lang): Metadata {
       : "Notes by Mehdi Eslami on web development, Java, Android, and the things learned while building software.";
   return {
     metadataBase: new URL(siteURL),
-    title: { default: title, template: "%s | Mehdi Eslami" },
+    title: {
+      default: title,
+      template: lang === "fa" ? "%s | مهدی اسلامی" : "%s | Mehdi Eslami",
+    },
     description,
     authors: [{ name: "Mehdi Eslami", url: "https://mehdieslami.ir/" }],
     alternates: {
@@ -72,7 +81,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
         <div className="ambient" aria-hidden="true" />
         <header className="site-header wrap">
           <a
-            href={fa ? "https://mehdieslami.ir/fa/" : "https://mehdieslami.ir/"}
+            href={portfolioURL(lang)}
             className="brand"
             aria-label={fa ? "وب‌سایت مهدی اسلامی" : "Mehdi Eslami website"}
           >
@@ -94,10 +103,10 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
               {fa ? "نوشته‌ها" : "Journal"}
               <i />
             </Link>
-            <a href="https://mehdieslami.ir/#work">
+            <a href={portfolioURL(lang) + "#work"}>
               {fa ? "نمونه‌کارها" : "Projects"}
             </a>
-            <a href="https://mehdieslami.ir/#about">
+            <a href={portfolioURL(lang) + "#about"}>
               {fa ? "دربارهٔ من" : "About"}
             </a>
           </nav>
@@ -152,7 +161,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
               )}{" "}
               {fa ? "مهدی اسلامی" : "Mehdi Eslami"}
             </span>
-            <a href="https://mehdieslami.ir/#contact">
+            <a href={portfolioURL(lang) + "#contact"}>
               {fa ? "پروژه‌ای در نظر دارید؟" : "Have a project in mind?"}{" "}
               <Icon name="arrow" width="16" />
             </a>

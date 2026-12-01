@@ -52,6 +52,8 @@ Two languages mean two Sanity post documents. Each has its own title, excerpt, b
 
 The header language switch opens the other homepage. It does not automatically switch to a translated article. Article routes and RSS still use the actual content language; do not generate English article routes for Persian text just to fill a listing.
 
+Articles link to up to two other published posts in the same language with a shared category or tag. Shared matches determine priority, then publication date. Portfolio navigation preserves the interface language.
+
 ## Editorial fields
 
 The schema is in `studio/schemaTypes/index.ts`.
