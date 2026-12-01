@@ -4,6 +4,7 @@ import {
   asset,
   siteURL,
   homePath,
+  portfolioURL,
   type Lang,
 } from "@/lib/content";
 import { Journal } from "./journal";
@@ -145,7 +146,7 @@ export function Home({ lang }: { lang: Lang }) {
                 ? "بیشتر با جاوا و Spring Boot کار می‌کنم. اینجا فرصتی است تا دربارهٔ تجربه‌های کار با کد و ساخت محصول بنویسم."
                 : "I work mostly with Java and Spring Boot. This journal is a place to share what I learn about code and building software."}
             </p>
-            <a href="https://mehdieslami.ir/#about">
+            <a href={portfolioURL(lang) + "#about"}>
               {fa ? "بیشتر دربارهٔ من" : "A little more about me"}
               <Icon name="arrow" width="16" />
             </a>

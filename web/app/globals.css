@@ -813,6 +813,8 @@ html[dir="rtl"] .article-actions > a svg {
   gap: 24px;
 }
 .post-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 13px;
   overflow: hidden;
@@ -889,6 +891,9 @@ html[dir="rtl"] .article-actions > a svg {
   letter-spacing: 2px;
 }
 .post-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 24px;
 }
 .post-category {
@@ -904,7 +909,18 @@ html[dir="rtl"] .article-actions > a svg {
   color: #7c916b;
   letter-spacing: 0.8px;
 }
+.featured-card .post-info {
+  justify-content: center;
+}
+.featured-card .post-info h3 {
+  font-size: clamp(23px, 2.2vw, 32px);
+}
+.post-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 .post-info h3 {
+  text-wrap: pretty;
   font-size: 21px;
   line-height: 1.7;
   letter-spacing: -0.3px;
@@ -926,8 +942,8 @@ html[dir="rtl"] .article-actions > a svg {
   align-items: center;
   gap: 7px;
   flex-wrap: wrap;
-  color: #829773;
-  font-size: 10px;
+  color: #acbba2;
+  font-size: 12px;
   margin-top: auto;
 }
 .post-meta > i {
@@ -1021,6 +1037,20 @@ html[dir="rtl"] .article-actions > a svg {
   line-height: 2.2;
   min-width: 0;
   color: #cbd4c3;
+}
+.related-reading {
+  margin-block: 2rem;
+  padding: 1rem 1.4rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--panel);
+}
+.article-body .related-reading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.article-body .related-reading ul {
+  margin-block: .5rem 0;
+  padding-inline-start: 1.2em;
 }
 .article-body > p {
   margin: 0 0 26px;
@@ -1429,8 +1459,8 @@ html[dir="rtl"] .reading-progress > div {
     padding-block: 5px;
   }
   .journal-hero {
-    padding-top: 35px;
-    gap: 25px;
+    padding-block: 26px 20px;
+    gap: 18px;
   }
   .journal-hero h1,
   html[lang="fa"] .journal-hero h1 {
@@ -1457,7 +1487,7 @@ html[dir="rtl"] .reading-progress > div {
     margin-top: 20px;
   }
   .notebook-art {
-    height: 235px;
+    height: 185px;
   }
   .orbit {
     left: 45%;
@@ -1504,6 +1534,7 @@ html[dir="rtl"] .reading-progress > div {
     font-size: 13px;
   }
   .art-caption {
+    display: none;
     font-size: 11px;
     left: auto;
     right: 18px;
