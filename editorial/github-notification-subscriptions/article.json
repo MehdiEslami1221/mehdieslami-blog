@@ -1,0 +1,34 @@
+{
+  "source": "https://blog.github.com/changelog/2026-11-24-more-predictable-notifications-on-github-com/",
+  "categoryId": "e14db14e-d833-429a-83e5-5f21c35215a1",
+  "fa": {
+    "title": "بعد از لغو اشتراک در گیت‌هاب، چه چیزی دوباره شما را به گفت‌وگو برمی‌گرداند؟",
+    "slug": "github-notification-subscriptions-fa",
+    "excerpt": "اگر بعد از لغو اشتراک در یک Pull Request فقط یک نکته بنویسید، آیا دوباره همهٔ اعلان‌ها را می‌گیرید؟ گیت‌هاب از اول دسامبر رفتار این بخش را تغییر می‌دهد.",
+    "tags": ["گیت‌هاب", "اعلان‌ها", "بازبینی کد"],
+    "sections": [
+      {"heading": "یک نظر کوتاه بعد از ترک گفت‌وگو", "paragraphs": ["فرض کنید بازبینی یک Pull Request را تمام کرده‌اید و اشتراکش را لغو می‌کنید. روز بعد متوجه اشتباهی در نام یک فایل می‌شوید و یک نظر اصلاحی می‌نویسید. با رفتار جدید GitHub.com، همین نظر به‌تنهایی اشتراک شما را دوباره فعال نمی‌کند. اما اگر همکارتان مستقیماً از شما درخواست بازبینی کند، دوباره مشترک می‌شوید.", "گیت‌هاب در اطلاعیهٔ ۲۴ نوامبر ۲۰۲۶، اول دسامبر را زمان شروع عرضهٔ تدریجی این تغییر اعلام کرد. عرضه برای یک هفته برنامه‌ریزی شده است؛ بنابراین ممکن است دو نفر در یک تیم موقتاً رفتار متفاوتی ببینند. این تغییر مربوط به GitHub Enterprise Server نیست."]},
+      {"heading": "چرا فهرست اشتراک‌ها با صندوق اعلان‌ها فرق دارد؟", "paragraphs": ["در رفتار جدید، صفحهٔ Subscriptions فقط گفت‌وگوهایی را فهرست می‌کند که خودتان صریحاً دنبال کرده‌اید. اگر در یک Issue به شما کاری واگذار شده، ممکن است اعلان آن را دریافت کنید بی‌آنکه در این فهرست باشد. برای مدیریت این دسته یا لغو اشتراک چند گفت‌وگو با هم، سراغ صندوق اعلان‌ها بروید."]},
+      {"heading": "یک آزمون کوچک برای فیلتر ایمیل تیم", "paragraphs": ["اگر ایمیل‌های بازبینی را خودکار پوشه‌بندی می‌کنید، یک پیام تازه از گفت‌وگویی انتخاب کنید که هم در آن نام برده شده‌اید و هم درخواست بازبینی دارید. علت نمایش‌داده‌شده در پیام طبق اولویت تعیین می‌شود و سرآیند ایمیل می‌تواند چند علت داشته باشد. بررسی کنید که فیلترتان وجود علت موردنظر را می‌سنجد؛ مقایسهٔ کل مقدار با یک عبارت ممکن است پیام چندعلتی را از قلم بیندازد."]}],
+    "sourceLabel": "اطلاعیهٔ رسمی گیت‌هاب دربارهٔ تغییر اعلان‌ها، ۲۴ نوامبر ۲۰۲۶",
+    "seoTitle": "راهنمای اعلان‌های گیت‌هاب پس از لغو اشتراک در گفت‌وگو",
+    "seoDescription": "اثر نظر تازه و درخواست بازبینی را بعد از لغو اشتراک در GitHub.com ببینید و فیلترهای ایمیل تیم را برای اعلان‌هایی با چند علت بررسی کنید.",
+    "alt": "نمودار دو مسیر پس از لغو اشتراک؛ نظر عادی مسیر خاموش را نگه می‌دارد و درخواست بازبینی زنگ را فعال می‌کند.",
+    "caption": "دو نتیجهٔ متفاوت پس از لغو اشتراک یک گفت‌وگو؛ تصویر اختصاصی وبلاگ."
+  },
+  "en": {
+    "title": "What brings you back into a GitHub thread after you unsubscribe?",
+    "slug": "github-notification-subscriptions",
+    "excerpt": "Will leaving one more comment on a pull request turn notifications back on? GitHub’s December rollout changes the answer and gives teams a reason to check their email filters.",
+    "tags": ["GitHub", "Notifications", "Code review"],
+    "sections": [
+      {"heading": "One last correction after a review", "paragraphs": ["Imagine finishing a pull request review and unsubscribing. The next day you spot a typo in a filename and leave a correction. Under the new GitHub.com behavior, that comment alone leaves your subscription off. If a teammate explicitly requests another review from you, the subscription turns back on.", "GitHub announced the change on November 24, 2026, with a weeklong rollout starting December 1. Two people on the same team may temporarily see different behavior. The change applies to GitHub.com and excludes GitHub Enterprise Server."]},
+      {"heading": "Why a notification can be missing from Subscriptions", "paragraphs": ["Subscriptions now lists conversations you explicitly chose to follow. An issue assigned to you can still generate a notification without appearing there. Use the notification inbox to manage those threads or unsubscribe from several at once."]},
+      {"heading": "A small test for a team email filter", "paragraphs": ["If a mail rule files review requests, inspect a fresh message from a thread where you were both mentioned and asked to review. The displayed reason follows a priority order, while the email headers can carry several applicable reasons. Check whether the rule looks for membership in that set. An exact match against the entire value could miss a message with more than one reason."]}],
+    "sourceLabel": "GitHub’s notification rollout announcement, November 24, 2026",
+    "seoTitle": "GitHub notifications after you unsubscribe from a thread",
+    "seoDescription": "See when comments and review requests bring GitHub notifications back, where to manage subscriptions, and how to check email filters for multiple reasons.",
+    "alt": "A branching diagram shows a comment keeping notifications off and a review request turning the bell on after unsubscribing.",
+    "caption": "Two paths after unsubscribing from a thread. Original journal illustration."
+  }
+}
