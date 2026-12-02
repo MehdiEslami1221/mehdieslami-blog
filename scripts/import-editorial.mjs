@@ -1,0 +1,79 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+
+const api = 'https://kaaepoyb.api.sanity.io/v2026-01-01';
+const langs = ['fa', 'en'];
+const ref = id => ({_type: 'reference', _ref: id});
+function line(value, limit) {
+  if (typeof value !== 'string' || !value.trim() || value.length > limit) throw Error('Missing or oversized editorial field');
+  return value.trim();
+}
+export function prepare(bundle, image, publishedAt) {
+  const source = new URL(bundle.source);
+  if (source.protocol !== 'https:' || source.username || source.password || source.hash) throw Error('Invalid primary source');
+  const key = createHash('sha256').update(source.href).digest('hex').slice(0,32);
+  const category = line(bundle.categoryId,128);
+  const documents = langs.map(lang => {
+    const p = bundle[lang];
+    const slug = line(p.slug,120);
+    if (!/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u.test(slug)) throw Error('Invalid slug');
+    if (!Array.isArray(p.tags) || !p.tags.length || p.tags.length > 8 || new Set(p.tags).size !== p.tags.length) throw Error('Invalid tags');
+    if (!Array.isArray(p.sections) || !p.sections.length) throw Error('Missing article sections');
+    const block = (style,text,index,link) => ({
+      _type:'block', _key:'b'+index, style,
+      children:[{_type:'span', _key:'s', text, marks:link?['source']:[]}],
+      markDefs:link?[{_type:'link',_key:'source',href:link}]:[]
+    });
+    const body = [];
+    for (const section of p.sections) {
+      body.push(block('h2',line(section.heading,160),body.length));
+      if (!Array.isArray(section.paragraphs) || !section.paragraphs.length) throw Error('Empty section');
+      for (const text of section.paragraphs) body.push(block('normal',line(text,4000),body.length));
+    }
+    body.push(block('normal',line(p.sourceLabel,200),body.length,source.href));
+    return {_type:'post', _id:'editorial-'+key+'-'+lang, language:lang,
+      translation:ref('editorial-'+key+'-'+(lang==='fa'?'en':'fa')), category:ref(category),
+      title:line(p.title,180), slug:{_type:'slug',current:slug}, excerpt:line(p.excerpt,320),
+      tags:p.tags.map(t=>line(t,80)), body, publishedAt, seoTitle:line(p.seoTitle,70),
+      seoDescription:line(p.seoDescription,170), cover:{_type:'image',asset:ref(image),
+        alt:line(p.alt,250),caption:line(p.caption,250)}};
+  });
+  return {documents,receipt:'editorial-receipt-'+key};
+}
+
+async function run() {
+  const dirs = (await readdir('editorial',{withFileTypes:true})).filter(d=>d.isDirectory());
+  if (!dirs.length) return;
+  const token = process.env.SANITY_CONTENT_TOKEN;
+  if (!token) throw Error('SANITY_CONTENT_TOKEN is required to import articles');
+  const headers = {Authorization:'Bearer '+token};
+  async function request(path,options={}) {
+    const response=await fetch(api+path,{...options,headers:{...headers,...options.headers},signal:AbortSignal.timeout(30000)});
+    if (!response.ok) throw Error('Sanity request failed: '+response.status);
+    return response.json();
+  }
+  async function query(q,params) {
+    const args=new URLSearchParams({query:q,perspective:'published'});
+    for (const [key,value] of Object.entries(params)) args.set('$'+key,JSON.stringify(value));
+    return (await request('/data/query/production?'+args)).result;
+  }
+  for (const dir of dirs.sort((a,b)=>a.name.localeCompare(b.name))) {
+    const base='editorial/'+dir.name+'/';
+    const bundle=JSON.parse(await readFile(base+'article.json','utf8'));
+    const now=new Date().toISOString();
+    const {documents,receipt}=prepare(bundle,'pending',now);
+    if (await query('count(*[_id == $receipt])',{receipt})) continue;
+    for (const doc of documents) {
+      if (await query('count(*[_type=="post" && language==$lang && slug.current==$slug])',{lang:doc.language,slug:doc.slug.current})) throw Error('Existing article uses this slug: '+doc.slug.current);
+    }
+    const png=await readFile(base+'cover.png');
+    if (!png.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')) || png.length>5_000_000) throw Error('Invalid PNG cover');
+    const asset=await request('/assets/images/production',{method:'POST',body:png,headers:{'Content-Type':'image/png'}});
+    for (const doc of documents) doc.cover.asset=ref(asset.document._id);
+    const mutations=[...documents.map(create=>({create})),{create:{_id:receipt,_type:'editorialReceipt',source:bundle.source}}];
+    await request('/data/mutate/production?visibility=sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})});
+    console.log('Published bilingual pair:',dir.name);
+  }
+}
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) await run();
