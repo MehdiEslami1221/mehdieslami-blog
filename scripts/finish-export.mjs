@@ -64,7 +64,11 @@ for (const lang of ["fa", "en"]) {
       publishedAt: post.publishedAt,
       readingMinutes: post.readingMinutes,
       category: post.category,
-      image: post.cover,
+      image: post.cover && {
+        url: post.cover.url,
+        alt: post.cover.alt,
+        caption: post.cover.caption,
+      },
     }));
 }
 await writeFile(

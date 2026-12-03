@@ -46,7 +46,9 @@ The workflow runs on pushes to `main`, manual dispatch, the configured hourly sc
 | `/sitemap.xml`       | Both homepages and eligible published article routes |
 | `/latest-posts.json` | Public recent-post metadata for the portfolio        |
 
-Two languages mean two Sanity post documents. Each has its own title, excerpt, body, image description and optional SEO fields. They may reuse the same image asset. Use `translation` to reference the other post, and set it in both directions for reciprocal article alternate-language metadata. Referencing another post does not publish it or translate its text.
+Two languages mean two Sanity post documents. Each has its own title, excerpt, body, image description and optional SEO fields. They may reuse the same image asset. Use `translation` to reference the other post in both directions. For eligible published pairs, the build adds reciprocal article alternate-language metadata and a visible link to the other article. A single unambiguous reference is sufficient; conflicting references print a warning and are left unlinked until corrected. Referencing another post does not publish it or translate its text.
+
+Raster covers use viewport-sized WebP sources and JPEG fallbacks. The article retains the full image aspect ratio, while cards keep their existing preview crop.
 
 `web/lib/post-list.mjs` chooses the homepage cards. A published translation in the interface language replaces the other-language card; without one, the original article remains visible. Deduplication handles a reference in either direction. Foreign-language titles and excerpts retain their original `lang` and `dir`, and a badge identifies their language. Sort order uses `publishedAt`.
 

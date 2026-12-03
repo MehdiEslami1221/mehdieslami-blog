@@ -5,7 +5,7 @@ const project = process.env.SANITY_PROJECT_ID || PROJECT_ID;
 const dataset = process.env.SANITY_DATASET || DATASET;
 if (!/^[a-z0-9]+$/.test(project) || !/^[a-z0-9_-]+$/.test(dataset))
   throw new Error("Invalid Sanity project or dataset identifier.");
-const query = `*[_type == "post" && defined(publishedAt) && dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**"))] | order(publishedAt desc) {_id,title,"slug":slug.current,language,excerpt,publishedAt,_updatedAt,featured,tags,seoTitle,seoDescription,"translation":translation->{language,"slug":slug.current},"category":category->{titleFa,titleEn,"slug":slug.current},"cover":cover{alt,caption,"url":asset->url},body[]{...,"asset":asset->{url,metadata{dimensions}}}}`;
+const query = `*[_type == "post" && defined(publishedAt) && dateTime(publishedAt) <= dateTime(now()) && !(_id in path("drafts.**"))] | order(publishedAt desc) {_id,title,"slug":slug.current,language,excerpt,publishedAt,_updatedAt,featured,tags,seoTitle,seoDescription,"translation":translation->{language,"slug":slug.current},"category":category->{titleFa,titleEn,"slug":slug.current},"cover":cover{alt,caption,"url":asset->url,"dimensions":asset->metadata.dimensions},body[]{...,"asset":asset->{url,metadata{dimensions}}}}`;
 let result;
 if (process.env.BLOG_CONTENT_FILE) {
   if (process.env.GITHUB_ACTIONS)
