@@ -42,11 +42,43 @@ export function readingMinutes(body) {
     ),
   );
 }
-export function normalizePosts(input, now = Date.now()) {
+// A translation is safe to expose only when the published link graph
+// gives each article exactly one partner. Accept a one-way link within a
+// pair, but never guess among competing editorial references.
+function connectTranslations(posts, warn) {
+  const key = (post) => `${post.language}/${post.slug}`;
+  const byKey = new Map(posts.map((post) => [key(post), post]));
+  const neighbors = new Map(posts.map((post) => [key(post), new Set()]));
+  for (const post of posts) {
+    if (!post.translation) continue;
+    const target = byKey.get(key(post.translation));
+    if (target?.language === post.language) {
+      warn(`Ignoring same-language translation: ${key(post)} → ${key(target)}`);
+    } else if (target) {
+      neighbors.get(key(post)).add(key(target));
+      neighbors.get(key(target)).add(key(post));
+    }
+  }
+  for (const post of posts) {
+    const linked = neighbors.get(key(post));
+    const [partner] = linked;
+    if (linked.size > 1) {
+      warn(`Ambiguous translation for ${key(post)}: ${[...linked].sort().join(", ")}`);
+    }
+    if (linked.size === 1 && neighbors.get(partner).size === 1) {
+      const { language, slug } = byKey.get(partner);
+      post.translation = { language, slug };
+    } else {
+      delete post.translation;
+    }
+  }
+  return posts;
+}
+export function normalizePosts(input, now = Date.now(), warn = console.warn) {
   if (!Array.isArray(input))
     throw new TypeError("Sanity returned an invalid post collection.");
   const seen = new Set();
-  return input
+  const posts = input
     .filter(
       (p) => !p._id?.startsWith("drafts.") && Date.parse(p.publishedAt) <= now,
     )
@@ -72,6 +104,10 @@ export function normalizePosts(input, now = Date.now()) {
         validSlug(p.category.slug)
           ? p.category
           : undefined;
+      const dimensions = p.cover?.dimensions;
+      const validDimensions = [dimensions?.width, dimensions?.height].every(
+        (value) => Number.isInteger(value) && value > 0,
+      );
       return {
         ...p,
         title: p.title.trim(),
@@ -100,6 +136,9 @@ export function normalizePosts(input, now = Date.now()) {
           p.cover && imageURL(p.cover.url)
             ? {
                 url: imageURL(p.cover.url),
+                ...(validDimensions
+                  ? { width: dimensions.width, height: dimensions.height }
+                  : {}),
                 alt: typeof p.cover.alt === "string" ? p.cover.alt : "",
                 caption:
                   typeof p.cover.caption === "string"
@@ -112,6 +151,7 @@ export function normalizePosts(input, now = Date.now()) {
       };
     })
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  return connectTranslations(posts, warn);
 }
 export function postPath(post) {
   return `${post.language === "en" ? "/en" : ""}/posts/${encodeURIComponent(post.slug)}/`;

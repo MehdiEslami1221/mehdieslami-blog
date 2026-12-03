@@ -10,6 +10,7 @@ import {
   type Lang,
 } from "@/lib/content";
 import { Icon } from "./icons";
+import { CoverImage } from "./cover-image";
 const normalize = (value: string) =>
   value
     .normalize("NFKC")
@@ -111,9 +112,9 @@ export function Journal({ posts, lang }: { posts: Post[]; lang: Lang }) {
               <span className="journal-reflection" aria-hidden="true" />
               {post.cover ? (
                 <div className="post-cover">
-                  <img
-                    src={post.cover.url + "?w=1100&fit=max&auto=format"}
-                    alt={post.cover.alt || ""}
+                  <CoverImage
+                    cover={post.cover}
+                    variant={i === 0 && !query && category === "all" ? "featured" : "card"}
                     loading={i ? "lazy" : "eager"}
                   />
                 </div>

@@ -147,3 +147,41 @@ test("A published Sanity post with null optional projections still produces read
   assert.equal("caption" in article.cover, false);
   assert.match(rss([article], "https://example.com", "en"), /<item>/);
 });
+
+test("An unambiguous one-way published translation becomes a reciprocal pair", () => {
+  const fa = post({ _id: "p-fa", slug: "فارسی", language: "fa" });
+  const en = post({ translation: { language: "fa", slug: fa.slug } });
+  const pair = normalizePosts([fa, en]);
+  assert.deepEqual(pair.find((p) => p._id === fa._id).translation, { language: "en", slug: en.slug });
+  assert.deepEqual(pair.find((p) => p._id === en._id).translation, { language: "fa", slug: fa.slug });
+  assert.equal(fa.translation, undefined);
+});
+
+test("Unpublished, same-language and competing translations do not generate alternate links", () => {
+  const fa = post({ _id: "fa-1", slug: "فارسی", language: "fa" });
+  const alt = post({ _id: "en-2", slug: "competing" });
+  const en = post({ translation: { language: "fa", slug: fa.slug } });
+  const warnings = [];
+  const warn = (message) => warnings.push(message);
+  const result = normalizePosts([
+    en,
+    { ...alt, translation: en.translation },
+    fa,
+    post({ _id: "en-3", slug: "same-language", translation: { language: "en", slug: alt.slug } }),
+    post({ _id: "en-4", slug: "future-target", translation: { language: "fa", slug: "future" } }),
+    { ...fa, _id: "fa-future", slug: "future", publishedAt: "2099-01-01" },
+  ], Date.parse("2026-12-03"), warn);
+  assert.equal(result.length, 5);
+  assert.ok(result.every((article) => !article.translation));
+  assert.ok(warnings.some((message) => message.includes("Ambiguous translation")));
+  assert.ok(warnings.some((message) => message.includes("same-language translation")));
+});
+
+test("Valid cover dimensions are retained and invalid ones omitted", () => {
+  const cover = { url: "https://cdn.sanity.io/images/project/production/cover.png", alt: "Cover" };
+  const [valid] = normalizePosts([post({ cover: { ...cover, dimensions: { width: 900, height: 450 } } })]);
+  assert.deepEqual([valid.cover.width, valid.cover.height], [900, 450]);
+  const [invalid] = normalizePosts([post({ cover: { ...cover, dimensions: { width: -1, height: 450 } } })]);
+  assert.equal(invalid.cover.width, undefined);
+  assert.equal(invalid.cover.height, undefined);
+});

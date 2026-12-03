@@ -75,7 +75,7 @@ If the hosted editor reports an origin error, add its actual `https://…sanity.
 
 ## Write and publish
 
-Create any categories first, then a **Post**. Choose Persian or English, enter the title, generate a unique slug, write the excerpt and body, and optionally add a cover image, tags, code blocks and SEO text. Cover and inline images require alt text. Publish when ready. The language switch changes the interface/homepage; it does not translate articles automatically. For a bilingual article, create two posts and link their `translation` fields in both directions for reciprocal article language metadata. The target must also be published and eligible for the build. Listing deduplication supports one-way references too.
+Create any categories first, then a **Post**. Choose Persian or English, enter the title, generate a unique slug, write the excerpt and body, and optionally add a cover image, tags, code blocks and SEO text. Cover and inline images require alt text. Publish when ready. The header language switch changes the interface/homepage; it does not translate articles automatically. For a bilingual article, create two posts and set their `translation` fields in both directions. Eligible published pairs get reciprocal language metadata and a direct article-to-article language link. A single unambiguous reference also works; conflicting references are logged and left unlinked.
 
 The date field labels the article and filters future dates at build time. It does not enable Sanity's paid scheduled-draft feature. Published articles dated in the future become eligible at the next build after that date. Slugs are public addresses: keep them stable after publishing.
 

@@ -29,7 +29,7 @@ export type Post = {
   seoDescription?: string;
   translation?: { language: Lang; slug: string };
   category?: { slug: string; titleFa: string; titleEn: string };
-  cover?: { url: string; alt: string; caption?: string };
+  cover?: { url: string; alt: string; caption?: string; width?: number; height?: number };
   body: Block[];
   readingMinutes: number;
 };

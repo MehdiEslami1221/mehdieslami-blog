@@ -18,6 +18,7 @@ import {
   type Lang,
 } from "@/lib/content";
 import { Icon } from "./icons";
+import { CoverImage } from "./cover-image";
 import { Reactions } from "./reactions";
 import { ArticleShare, ReadingTools } from "./reading-tools";
 const components: PortableTextComponents = {
@@ -77,15 +78,9 @@ export function articleMetadata(post: Post): Metadata {
   const title = post.seoTitle || post.title;
   const brand = post.language === "fa" ? "مهدی اسلامی" : "Mehdi Eslami";
   const alternates: Record<string, string> = { [post.language]: url };
-  const translated =
-    post.translation &&
-    posts.find(
-      (p) =>
-        p.language === post.translation!.language &&
-        p.slug === post.translation!.slug,
-    );
-  if (translated)
-    alternates[translated.language] = siteURL + articlePath(translated);
+  if (post.translation) {
+    alternates[post.translation.language] = siteURL + articlePath(post.translation);
+  }
   return {
     title: title.endsWith(brand) ? { absolute: title } : title,
     description: post.seoDescription || post.excerpt,
@@ -168,6 +163,16 @@ export function Article({ post }: { post: Post }) {
           <Link href={homePath(lang)}>{fa ? "نوشته‌ها" : "Journal"}</Link>
           <span>/</span>
           <span>{categoryLabel(post, lang)}</span>
+          {post.translation && (
+            <Link
+              className="article-translation"
+              href={articlePath(post.translation)}
+              hrefLang={post.translation.language}
+              lang={post.translation.language}
+            >
+              {fa ? "Read in English" : "خواندن به فارسی"}
+            </Link>
+          )}
         </div>
         <header className="article-header">
           <div className="eyebrow">
@@ -197,10 +202,7 @@ export function Article({ post }: { post: Post }) {
         </header>
         {post.cover && (
           <figure className="article-cover">
-            <img
-              src={post.cover.url + "?w=1800&fit=max&auto=format"}
-              alt={post.cover.alt || ""}
-            />
+            <CoverImage cover={post.cover} variant="article" />
             {post.cover.caption && (
               <figcaption>{post.cover.caption}</figcaption>
             )}
