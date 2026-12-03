@@ -1,0 +1,36 @@
+{
+  "source": "https://blog.joinmastodon.org/2026/12/mastodon-5.0/",
+  "categoryId": "468b9e78-dea4-4dd3-9726-d430462de3fb",
+  "fa": {
+    "title": "ماستودون ۵ منتشر شد؛ چه کسانی پست شما را می‌بینند؟",
+    "slug": "mastodon-5-post-visibility-fa",
+    "excerpt": "می‌خواهید عکسی را فقط با دنبال‌کنندگان خود به اشتراک بگذارید؟ ماستودون ۵ در پنجرهٔ نوشتن پست، انتخاب مخاطب را روشن‌تر کرده است. یک تفاوت مهم همچنان باقی است: پنهان کردن پست از جست‌وجو، آن را خصوصی نمی‌کند.",
+    "sections": [
+      {"heading": "پیش از انتشار، بالای کادر نوشته را ببینید", "paragraphs": ["فرض کنید از یک دورهمی عکس گرفته‌اید. می‌خواهید دنبال‌کنندگانتان آن را ببینند، اما قصد ندارید عکس را عمومی کنید. تیم ماستودون در ۲ دسامبر ۲۰۲۶ نسخهٔ ۵ این شبکهٔ اجتماعی را معرفی کرد. در رابط تازه، درست بالای متنی که می‌نویسید، می‌توانید ببینید چه کسانی به پست دسترسی خواهند داشت.", "برای عکس دورهمی، از همان نوار، مخاطب پست را روی دنبال‌کنندگان بگذارید. پس از انتشار، عبارت «to Followers» کنار نام شما نشان می‌دهد این پست برای دنبال‌کنندگان است. انتخاب مخاطب را پیش از زدن دکمهٔ انتشار بررسی کنید؛ ماستودون اجازه نمی‌دهد بعداً مخاطب همان پست را تغییر دهید."]},
+      {"heading": "اگر پست از جست‌وجو پنهان باشد، چه کسی آن را می‌بیند؟", "paragraphs": ["این بار فرض کنید پیوند اسلایدهای یک سخنرانی را منتشر می‌کنید. می‌خواهید هر کسی که پیوند پست را دریافت می‌کند بتواند آن را بخواند، اما ترجیح می‌دهید پست در نتایج جست‌وجوی ماستودون ظاهر نشود. برای این منظور، هنگام انتشار عمومی گزینهٔ «Hide from search results» را انتخاب کنید. این همان حالتی است که در نسخهٔ قبلی «quiet public» نام داشت.", "تفاوت این دو انتخاب را می‌توان با یک سؤال به خاطر سپرد: اگر کسی شما را دنبال نکند ولی پیوند پست به دستش برسد، آیا باید بتواند آن را باز کند؟ برای اسلایدهای عمومی، پاسخ مثبت است. برای عکسی که به دنبال‌کنندگان اختصاص داده‌اید، گزینهٔ مربوط به جست‌وجو کافی نیست."]},
+      {"heading": "هنگام پاسخ دادن، مخاطبان را دوباره بخوانید", "paragraphs": ["گاهی وسط نوشتن پاسخ لازم است به چند پیام عقب‌تر برگردید. در ماستودون ۵ می‌توانید پنجرهٔ نوشتن را کوچک کنید، گفت‌وگو را بخوانید و به همان پیش‌نویس برگردید.", "در نمایش پیام‌های خصوصی و پاسخ‌ها، ماستودون نام نخستین گیرنده و تعداد افراد دیگری را که پیام را می‌بینند نشان می‌دهد. اگر کنار نام همکارتان عددی می‌بینید، پیش از فرستادن پاسخ به آن توجه کنید؛ ممکن است گفت‌وگویی که دونفره به نظر می‌رسد، خوانندگان دیگری هم داشته باشد."]}
+    ],
+    "tags": ["ماستودون", "شبکه‌های اجتماعی", "حریم خصوصی"],
+    "sourceLabel": "معرفی رسمی ماستودون ۵ در وبلاگ ماستودون",
+    "seoTitle": "ماستودون ۵؛ چه کسانی پست شما را می‌بینند؟ | مهدی اسلامی",
+    "seoDescription": "در ماستودون ۵ چطور مخاطب پست را انتخاب کنیم؟ با مثال یک عکس و یک پیوند عمومی، تفاوت انتشار برای دنبال‌کنندگان و پنهان کردن پست از جست‌وجو را ببینید.",
+    "alt": "سه حباب گفت‌وگوی بنفش زیر یک سرپوش شیشه‌ای و یک حباب کهربایی بیرون آن روی سطحی تیره.",
+    "caption": "تصویرسازی اختصاصی با هوش مصنوعی برای راهنمای انتخاب مخاطب در ماستودون ۵."
+  },
+  "en": {
+    "title": "Mastodon 5.0 is here. Who can see your posts?",
+    "slug": "mastodon-5-post-visibility",
+    "excerpt": "Sharing a photo with followers or keeping a public post out of search? Mastodon 5.0 brings audience controls into view as you write. Two everyday examples show which setting to choose.",
+    "sections": [
+      {"heading": "Check the toolbar before you publish", "paragraphs": ["Suppose you took a photo at a meetup. You want your followers to see it, but you would rather keep it out of public view. On December 2, 2026, Mastodon announced version 5.0 of its social network. Its redesigned composer puts the audience selector just above the text you are writing.", "For the meetup photo, choose the followers-only audience in that toolbar. Once you publish, a “to Followers” label beside your name identifies the audience. Check the selection before posting: Mastodon does not let you change the audience of that post afterward."]},
+      {"heading": "Can someone read a post you hide from search?", "paragraphs": ["Now imagine sharing slides from a talk. You want anyone who receives the post link to be able to read it, but you would prefer to keep it out of Mastodon search results. For that, use the public audience and select “Hide from search results.” It replaces the option previously called “quiet public.”", "A useful question is whether someone who does not follow you should be able to open the link if it lands in their inbox. For public slides, the answer is yes. For a photo intended for followers, the search setting alone will not give you the audience you intended."]},
+      {"heading": "Check the recipients when replying", "paragraphs": ["Sometimes you get halfway through a reply and need to reread an earlier message. In Mastodon 5.0 you can minimize the composer, check the thread, and return to what you were writing.", "Private messages and replies now show the first recipient and a count of the other people who can see the message. If you see a number beside your colleague’s name, take a second look before replying. A conversation that reads like a one-to-one exchange may have other readers."]}
+    ],
+    "tags": ["Mastodon", "Social media", "Privacy"],
+    "sourceLabel": "Mastodon’s official announcement of version 5.0",
+    "seoTitle": "Mastodon 5.0: Who Can See Your Posts? | Mehdi Eslami",
+    "seoDescription": "Choose the right audience in Mastodon 5.0. Two examples explain followers-only posts, public posts hidden from search, and the recipient count on replies.",
+    "alt": "Three violet speech bubbles under a glass dome and one amber bubble outside it on a dark surface.",
+    "caption": "Original AI-generated illustration for this guide to choosing an audience in Mastodon 5.0."
+  }
+}
