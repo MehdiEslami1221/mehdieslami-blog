@@ -1,0 +1,36 @@
+{
+  "source": "https://code.visualstudio.com/updates/v1_149",
+  "categoryId": "468b9e78-dea4-4dd3-9726-d430462de3fb",
+  "fa": {
+    "title": "در VS Code 1.149 می‌توانید دو نسخه از یک PDF را کنار هم ببینید",
+    "slug": "vscode-149-pdf-preview-fa",
+    "excerpt": "گاهی اضافه کردن یک سطر به رزومه کافی است تا بخشی از آن به صفحهٔ بعد برود. در نسخهٔ تازهٔ VS Code می‌توانید فایل PDF را باز کنید و ببینید صفحه‌بندی آن نسبت به نسخهٔ قبلی چه تغییری کرده است.",
+    "sections": [
+      {"heading": "از متن رزومه تا فایلی که به دست کارفرما می‌رسد", "paragraphs": ["فرض کنید یک پروژه به رزومهٔ یک‌صفحه‌ای خود اضافه کرده‌اید. در فایل اصلی، تغییر فقط یک سطر است؛ اما شاید همین سطر، عنوان بخش «مهارت‌ها» را ته صفحه گذاشته و فهرست مهارت‌ها را به صفحهٔ دوم رانده باشد. برای دیدن چنین تغییری باید خودِ PDF را ورق بزنید.", "مایکروسافت در ۲ دسامبر ۲۰۲۶ نسخهٔ پایدار ۱.۱۴۹ ویژوال استودیو کد را منتشر کرد. در این نسخه، هم در برنامهٔ دسکتاپ و هم در نسخهٔ وب، می‌توانید PDF را داخل ویرایشگر بخوانید. اگر نسخهٔ قبلی فایل را در گیت ثبت کرده باشید، می‌توانید دو خروجی را هم کنار هم ببینید."]},
+      {"heading": "چطور نسخهٔ تازه را با قبلی مقایسه کنیم؟", "paragraphs": ["برای دنبال کردن مثال، پوشهٔ پروژه‌ای را در VS Code باز کنید که نسخهٔ قبلی PDF رزومه در گیت آن ثبت شده باشد. رزومه را در فایل اصلی ویرایش کنید و دوباره از آن خروجی PDF بگیرید. فایل تازه را با همان نام و در همان محل نسخهٔ قبلی ذخیره کنید تا گیت تغییر همان فایل را تشخیص دهد.", "حالا از نوار کناری، بخش کنترل نسخه (Source Control) را باز کنید. در فهرست فایل‌های تغییرکرده روی PDF رزومه کلیک کنید. دو نسخه کنار هم باز می‌شوند. در مثال ما، کافی است پایین صفحهٔ اول هر دو را نگاه کنید. آیا عنوان «مهارت‌ها» هنوز کنار اولین مهارت قرار دارد؟ اگر از هم جدا شده‌اند، به فایل اصلی برگردید، فاصله‌ها یا متن را تنظیم کنید و دوباره خروجی بگیرید."]},
+      {"heading": "برای خواندن یک PDF هم می‌توانید همان‌جا بمانید", "paragraphs": ["اگر فقط می‌خواهید نسخهٔ نهایی را بخوانید، فایل را از فهرست فایل‌های پروژه باز کنید. برای پیدا کردن نام یک پروژه، در ویندوز و لینوکس Ctrl+F و در مک Cmd+F را بزنید. برای بررسی نوشته‌های ریز هم می‌توانید از نوار وضعیت پایین پنجره، صفحه را بزرگ کنید.", "این پیش‌نمایش فقط برای خواندن است. وقتی فایل اصلی را اصلاح می‌کنید و PDF تازه را روی فایل قبلی ذخیره می‌کنید، پیش‌نمایش به‌روز می‌شود و همان جایی می‌ماند که مشغول خواندنش بودید. اگر از قبل افزونه‌ای برای باز کردن PDF نصب کرده‌اید، آن افزونه همچنان فایل را باز می‌کند و ممکن است ظاهر پنجره با پیش‌نمایش داخلی فرق داشته باشد."]}
+    ],
+    "tags": ["ویژوال استودیو کد", "PDF", "گیت", "رزومه"],
+    "sourceLabel": "یادداشت رسمی انتشار VS Code 1.149 در وب‌سایت مایکروسافت",
+    "seoTitle": "مقایسهٔ دو نسخهٔ PDF در VS Code 1.149 با مثال رزومه",
+    "seoDescription": "با یک مثال ساده ببینید چگونه PDF رزومه را در VS Code باز کنید، آن را با نسخهٔ ثبت‌شده در گیت مقایسه کنید و تغییر صفحه‌بندی را پیش از ارسال ببینید.",
+    "alt": "دو طرح رزومه کنار هم روی میز تیره؛ در برگهٔ سمت راست، چند سطر با مداد سبز مشخص شده‌اند.",
+    "caption": "تصویرسازی اختصاصی مقاله با هوش مصنوعی. با مقایسهٔ دو خروجی می‌توان دید یک بند تازه چطور جای سطرهای بعدی را تغییر می‌دهد."
+  },
+  "en": {
+    "title": "VS Code 1.149 lets you compare two versions of a PDF side by side",
+    "slug": "vscode-149-pdf-preview",
+    "excerpt": "One extra line can push part of a résumé onto a second page. The latest VS Code release lets you open the exported PDF and compare its layout with the version you last committed.",
+    "sections": [
+      {"heading": "From the résumé you edit to the file an employer sees", "paragraphs": ["Suppose you add a project to your one-page résumé. The change takes up a single line in the source, but it might leave the Skills heading at the foot of the page and push the skills themselves onto page two. To catch that, you need to look at the exported document.", "Microsoft released the stable version of Visual Studio Code 1.149 on December 2, 2026. You can now read PDFs inside the desktop or web editor. If you have an earlier copy of the PDF committed to Git, you can also view the two exports together."]},
+      {"heading": "Compare the new export with the previous one", "paragraphs": ["To follow the example, open a project folder in VS Code that already has the previous résumé PDF committed to Git. Edit the source document and export it again. Save the new PDF over the old one, keeping its name and location so Git sees a change to the same file.", "Open Source Control in the sidebar and select the résumé PDF in the list of changed files. Both versions appear side by side. Look at the bottom of the first page in each. Is the Skills heading still on the same page as the first skill? If they have split, adjust the wording or spacing in the source document and export it again."]},
+      {"heading": "Read the final copy in the editor", "paragraphs": ["To read a single copy, open the PDF from the project's file list. Find a project name with Ctrl+F on Windows or Linux, or Cmd+F on macOS. To inspect small type, use the zoom control in the status bar at the bottom of the window.", "The preview is read-only. When you revise the source and save a new export over the existing PDF, the preview refreshes and preserves your reading position. If you already have an extension that opens PDFs, it will still handle the file, so your viewer may look different from the built-in preview."]}
+    ],
+    "tags": ["Visual Studio Code", "PDF", "Git", "Résumé"],
+    "sourceLabel": "Microsoft’s official release notes for Visual Studio Code 1.149",
+    "seoTitle": "Compare PDF versions in VS Code 1.149 with a résumé example",
+    "seoDescription": "Open a résumé PDF in VS Code, compare it with the version committed to Git, and catch layout changes before you send the final copy.",
+    "alt": "Two résumé layouts on a dark desk, with a green pencil mark beside several lines on the right-hand sheet.",
+    "caption": "Original AI-generated illustration. Comparing two exports can reveal how a new paragraph shifts the lines below it."
+  }
+}
