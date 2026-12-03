@@ -1,0 +1,883 @@
+[
+  {
+    "create": {
+      "body": [
+        {
+          "_key": "8dce94aece0d",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "GitHub opened its new issue statuses and repository boards for public preview on November 23, 2026. Together, they make it easier to follow a task from the backlog through review.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ee039c945fd9",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "See where each issue stands",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "2487c71f96db",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "An open issue might still be waiting for someone to pick it up, or its fix might already be under review. Statuses such as Todo, In progress and In review make that distinction visible.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "6ceb00f00615",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "Track work on a repository board",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "7dec2964469a",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "The board is available in the repository’s saved views. Each column represents a status. Moving an issue into another column updates its status. ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "GitHub Changelog",
+              "marks": [
+                "ec8d751bb396"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "ec8d751bb396",
+              "_type": "link",
+              "href": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "9bbda3cf335c",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "When to use GitHub Projects",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "183b08f036d9",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "GitHub Projects offers tables, boards, roadmaps and custom fields for broader planning. The repository board is a simpler way to follow the work in a single repository. ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "GitHub Changelog",
+              "marks": [
+                "6013763f396a"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "6013763f396a",
+              "_type": "link",
+              "href": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "82b60c1eebcf",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "For example, a web team might file separate issues for a mobile layout fix, a contact form and a sign-in error. A glance at the columns shows which tasks still need someone to pick them up.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "c9e6b1acfcf3",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "Read GitHub’s official announcement",
+              "marks": [
+                "5fe74ea8fb22"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "5fe74ea8fb22",
+              "_type": "link",
+              "href": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "category": {
+        "_ref": "e14db14e-d833-429a-83e5-5f21c35215a1",
+        "_type": "reference"
+      },
+      "cover": {
+        "_type": "image",
+        "alt": "GitHub’s new issue form with a title and description for a game rendering engine update.",
+        "asset": {
+          "_ref": "image-950a541df3bc9599ae506dafc81c683cf23ffea4-1600x900-webp",
+          "_type": "reference"
+        },
+        "caption": "Recording a new task in GitHub Issues."
+      },
+      "excerpt": "GitHub’s public preview gives teams a way to see which issues are waiting, in progress or ready for review without leaving their repository.",
+      "language": "en",
+      "publishedAt": "2026-11-24T16:38:35.092Z",
+      "seoDescription": "How to use GitHub issue statuses and repository boards to track work, and when a team may still need GitHub Projects.",
+      "seoTitle": "GitHub issue statuses and repository boards",
+      "slug": {
+        "_type": "slug",
+        "current": "github-issue-statuses-repository-boards-en"
+      },
+      "tags": [
+        "GitHub",
+        "Git",
+        "Project management",
+        "Developer tools"
+      ],
+      "title": "GitHub adds issue statuses and boards to repositories",
+      "_type": "post",
+      "_id": "translation-3631093a-de23-4063-becd-c10f9d898198-en",
+      "translation": {
+        "_type": "reference",
+        "_ref": "3631093a-de23-4063-becd-c10f9d898198"
+      }
+    }
+  },
+  {
+    "patch": {
+      "id": "3631093a-de23-4063-becd-c10f9d898198",
+      "ifRevisionID": "Dd2gOz64yGfy0UWbwu2q1J",
+      "set": {
+        "translation": {
+          "_type": "reference",
+          "_ref": "translation-3631093a-de23-4063-becd-c10f9d898198-en"
+        }
+      }
+    }
+  },
+  {
+    "create": {
+      "body": [
+        {
+          "_key": "7cb6b0462f01",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "If you keep your personal projects and work repositories under separate GitHub accounts, you can now sign in to both in GitHub Desktop. Version 3.7.0 added support for multiple accounts on the same host, including GitHub.com.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "3fd2e1521b53",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "Choose an account for each repository",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "809ab64b6588",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "GitHub Desktop uses the selected account’s credentials when fetching or pushing changes. You can change that account later in the repository settings.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "37245ca61c79",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "Add a second account on Windows",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "74caabae2117",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "Open File, choose Options and go to Accounts. Select Add GitHub.com account and sign in to the second account. When you clone or publish a repository, you can choose the account you want to use.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "1a0aa14900d9",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "The account that authenticates a push and the author listed on a commit are separate settings. Switching the repository account leaves the author name and email configured in Git intact. ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "GitHub Docs",
+              "marks": [
+                "187979fce42b"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "187979fce42b",
+              "_type": "link",
+              "href": "https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/using-multiple-accounts-in-github-desktop"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "a5123478a026",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "Read GitHub’s official announcement",
+              "marks": [
+                "4b47b2340c80"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "4b47b2340c80",
+              "_type": "link",
+              "href": "https://github.blog/changelog/2026-11-19-github-desktop-now-supports-multiple-accounts-per-host/"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "category": {
+        "_ref": "e14db14e-d833-429a-83e5-5f21c35215a1",
+        "_type": "reference"
+      },
+      "cover": {
+        "_type": "image",
+        "alt": "A laptop with green and white account cards representing personal and work accounts in GitHub Desktop.",
+        "asset": {
+          "_ref": "image-ec488cb75552a20d29c4f7923fb4d63264ea798d-1672x941-png",
+          "_type": "reference"
+        },
+        "caption": "An illustration of personal and work accounts in GitHub Desktop."
+      },
+      "excerpt": "GitHub Desktop now lets you keep several accounts signed in on the same host and choose which account to use for each repository.",
+      "language": "en",
+      "publishedAt": "2026-11-24T18:04:21.647Z",
+      "seoDescription": "Add a second GitHub.com account, choose which account a repository uses and see how that choice differs from the name and email on your commits.",
+      "seoTitle": "How to use multiple accounts in GitHub Desktop",
+      "slug": {
+        "_type": "slug",
+        "current": "github-desktop-multiple-accounts-en"
+      },
+      "tags": [
+        "GitHub",
+        "GitHub Desktop",
+        "Git",
+        "Developer tools",
+        "Account management"
+      ],
+      "title": "Use personal and work accounts in GitHub Desktop",
+      "_type": "post",
+      "_id": "translation-a75e80b6-b9a6-4e93-8b93-2ed45c37e571-en",
+      "translation": {
+        "_type": "reference",
+        "_ref": "a75e80b6-b9a6-4e93-8b93-2ed45c37e571"
+      }
+    }
+  },
+  {
+    "patch": {
+      "id": "a75e80b6-b9a6-4e93-8b93-2ed45c37e571",
+      "ifRevisionID": "Dd2gOz64yGfy0UWbwuIx71",
+      "set": {
+        "translation": {
+          "_type": "reference",
+          "_ref": "translation-a75e80b6-b9a6-4e93-8b93-2ed45c37e571-en"
+        }
+      }
+    }
+  },
+  {
+    "create": {
+      "body": [
+        {
+          "_key": "94d9172360a5",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "بازی Grand Theft Auto VI در ۱۹ نوامبر ۲۰۲۶ برای پلی‌استیشن ۵ و کنسول‌های ایکس‌باکس سری ایکس و اس در سراسر جهان منتشر شد. راک‌استار این بار هم به وایس‌سیتی بازگشته است، اما ماجرا به خیابان‌های این شهر محدود نمی‌ماند و بخش‌های دیگری از ایالت لئونیدا را هم در بر می‌گیرد.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "823e5e3cec7a",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "جیسون و لوسیا و سرقتی که طبق نقشه پیش نمی‌رود",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "b482122cc599",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "جیسون و لوسیا گمان می‌کنند سرقت آسانی در پیش دارند، اما به‌دنبال آن گرفتار توطئه‌ای جنایی می‌شوند. هرچه ماجرا در لئونیدا پیش می‌رود، این دو برای زنده ماندن بیشتر به یکدیگر تکیه می‌کنند.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "eefb91250cd1",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "نام وایس‌سیتی برای دوستداران این مجموعه آشناست، اما این بار شهر را در روزگار معاصر می‌بینیم. در معرفی رسمی راک‌استار، وایس‌سیتی بخشی از ایالتی پهناورتر است و خیابان‌های چراغانی آن تنها یکی از صحنه‌های داستان‌اند. ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "معرفی بازی در وب‌سایت راک‌استار",
+              "marks": [
+                "7267eba5dfad"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "7267eba5dfad",
+              "_type": "link",
+              "href": "https://www.rockstargames.com/VI"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "005ab632078a",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "کجا می‌توان با دنیای بازی آشنا شد؟",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "f1f70562841e",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "راک‌استار در وب‌سایت رسمی GTA VI پیش‌پردهٔ انتشار، ویدئوی معرفی مفصل بازی و مجموعه‌ای از تصاویر آن را گرد آورده است. بخش‌هایی نیز به موسیقی، طرح‌های هنری و مکان‌های بازی اختصاص دارند.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "c1acb6ac12f3",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "اگر می‌خواهید پیش از بازی حال‌وهوای آن را بشناسید، همین مجموعه فرصتی است تا تصاویر و ویدئوها را مستقیماً از سازنده ببینید.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "99a8ab27df99",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "صفحهٔ رسمی Grand Theft Auto VI در وب‌سایت راک‌استار",
+              "marks": [
+                "f6b289d7a2b9"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "f6b289d7a2b9",
+              "_type": "link",
+              "href": "https://www.rockstargames.com/VI"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "category": {
+        "_ref": "a155f7aa-2f43-4a3b-be60-f78792e6f2fc",
+        "_type": "reference"
+      },
+      "cover": {
+        "_type": "image",
+        "alt": "نشان GTA VI در میان شخصیت‌های بازی، بالگرد، قایق تندرو، خودروی اسپرت، تمساح و موتورسوار، با چشم‌اندازی از یک شهر گرمسیری.",
+        "asset": {
+          "_ref": "image-079c3fb46b2b995a7023e3ac394f8f0341419525-1011x560-png",
+          "_type": "reference"
+        },
+        "caption": "تصویرسازی با الهام از شخصیت‌ها، وسایل نقلیه و محله‌های گرمسیری GTA VI."
+      },
+      "excerpt": "در نسخهٔ ششم گرند تفت اتو، داستان جیسون و لوسیا از خیابان‌های وایس‌سیتی فراتر می‌رود و به گوشه‌وکنار ایالت لئونیدا می‌رسد.",
+      "language": "fa",
+      "publishedAt": "2026-11-24T18:12:09.434Z",
+      "seoDescription": "GTA VI در ۱۹ نوامبر ۲۰۲۶ منتشر شد. با ماجرای جیسون و لوسیا، فضای وایس‌سیتی و ویدئوها و تصاویر رسمی بازی آشنا شوید.",
+      "seoTitle": "انتشار GTA VI برای پلی‌استیشن ۵ و ایکس‌باکس سری ایکس و اس",
+      "slug": {
+        "_type": "slug",
+        "current": "gta-vi-out-now-vice-city-fa"
+      },
+      "tags": [
+        "GTA VI",
+        "راک‌استار گیمز",
+        "بازی‌های ویدئویی",
+        "پلی‌استیشن ۵",
+        "ایکس‌باکس سری ایکس و اس"
+      ],
+      "title": "بازگشت به وایس‌سیتی؛ GTA VI منتشر شد",
+      "_type": "post",
+      "_id": "translation-aa29a23b-cc68-4a8a-9a33-c4dca801f6d8-fa",
+      "translation": {
+        "_type": "reference",
+        "_ref": "aa29a23b-cc68-4a8a-9a33-c4dca801f6d8"
+      }
+    }
+  },
+  {
+    "patch": {
+      "id": "aa29a23b-cc68-4a8a-9a33-c4dca801f6d8",
+      "ifRevisionID": "6XSVj6mNoY1cJ6DWoTEOGD",
+      "set": {
+        "translation": {
+          "_type": "reference",
+          "_ref": "translation-aa29a23b-cc68-4a8a-9a33-c4dca801f6d8-fa"
+        }
+      }
+    }
+  },
+  {
+    "create": {
+      "body": [
+        {
+          "_key": "0771c6efc763",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "اگر برای هر حساب گذرواژه‌ای جداگانه داشته باشید، به خاطر سپردن همهٔ آن‌ها آسان نیست. کلید عبور (Passkey) راه دیگری پیش پایتان می‌گذارد. برای ورود کافی است روی دستگاه خودتان درخواست را با اثر انگشت، تشخیص چهره یا رمز قفل دستگاه تأیید کنید.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "0f5a31b4008f",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "کلید عبور چگونه کار می‌کند؟",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "2873bbd25d86",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "کلید عبور از دو کلید رمزنگاری تشکیل می‌شود. وب‌سایت کلید عمومی را نگه می‌دارد و دستگاه شما یا سرویس مدیریت کلیدهای عبور، کلید خصوصی را در اختیار دارد. هنگام ورود، دستگاه به وب‌سایت ثابت می‌کند که کلید خصوصیِ متناظر را دارد، بی‌آنکه خودِ آن کلید را برای وب‌سایت بفرستد.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "5da55de437ff",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "بسته به سرویسی که به کار می‌برید، کلیدهای عبور ممکن است میان دستگاه‌هایتان همگام شوند یا فقط روی یک دستگاه یا کلید امنیتی سخت‌افزاری در دسترس باشند.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "6f207c9a3ed0",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "چرا کلید عبور در برابر فیشینگ مقاوم است؟",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "a6c2c8da177d",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "ممکن است گذرواژه‌تان را به اشتباه در صفحه‌ای وارد کنید که مو به مو از روی سایت اصلی ساخته شده است. اما کلید عبور به سرویس اصلی وابسته است. حتی اگر ظاهر صفحهٔ جعلی شما را فریب دهد، آن صفحه نمی‌تواند از کلید عبور برای ورود به حساب واقعی‌تان استفاده کند. ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "توضیح اتحادیهٔ فایدو دربارهٔ کلید عبور",
+              "marks": [
+                "241848b9cb04"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "241848b9cb04",
+              "_type": "link",
+              "href": "https://fidoalliance.org/passkeys/"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "0da0cc72cbad",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "آیا وب‌سایت اثر انگشت شما را دریافت می‌کند؟",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "0877b6f6bbb3",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "خیر. خود دستگاه چهره یا اثر انگشت شما را بررسی می‌کند. برای نمونه، گوگل توضیح می‌دهد که هنگام ورود با کلید عبور، داده‌های اثر انگشت یا تشخیص چهره روی دستگاه می‌مانند و برای گوگل فرستاده نمی‌شوند.",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "e64f42e80455",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "پیش از فعال کردن کلید عبور به چه نکاتی توجه کنیم؟",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "faba6cc058ad",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "دستگاهی را انتخاب کنید که در اختیار خودتان باشد، برای قفل صفحه رمز مناسبی بگذارید و راه بازیابی حساب را بشناسید. گوگل توصیه می‌کند روی دستگاه مشترک کلید عبور نسازید، چون کسی که بتواند قفل دستگاه را باز کند، ممکن است به حسابتان هم دسترسی پیدا کند. ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "راهنمای حساب گوگل",
+              "marks": [
+                "a247774b0a11"
+              ]
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "a247774b0a11",
+              "_type": "link",
+              "href": "https://support.google.com/accounts/answer/13548313?hl=en"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "396f5c5c009b",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "t",
+              "text": "منابع",
+              "marks": []
+            }
+          ],
+          "markDefs": [],
+          "style": "h2"
+        },
+        {
+          "_key": "858a20a2391f",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "اتحادیهٔ فایدو؛ آشنایی با کلیدهای عبور",
+              "marks": [
+                "e8e453d07e44"
+              ]
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [
+            {
+              "_key": "e8e453d07e44",
+              "_type": "link",
+              "href": "https://fidoalliance.org/passkeys/"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "28adb165b6ef",
+          "_type": "block",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "l",
+              "text": "راهنمای گوگل؛ ورود به حساب با کلید عبور",
+              "marks": [
+                "1ad04e429857"
+              ]
+            }
+          ],
+          "level": 1,
+          "listItem": "bullet",
+          "markDefs": [
+            {
+              "_key": "1ad04e429857",
+              "_type": "link",
+              "href": "https://support.google.com/accounts/answer/13548313?hl=en"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "cover": {
+        "_type": "image",
+        "alt": "گوشی هوشمندی با نقش سبزرنگ اثر انگشت در کنار کلیدی شیشه‌ای روی زمینهٔ تیره. نوشتهٔ تصویر به ورود بدون گذرواژه اشاره دارد.",
+        "asset": {
+          "_ref": "image-318cf5f32f7229765434f0cb89f8c59c6189665f-1672x941-png",
+          "_type": "reference"
+        },
+        "caption": "تصویرسازی از ورود با کلید عبور و تأیید هویت روی دستگاه کاربر."
+      },
+      "excerpt": "با کلید عبور می‌توانید به‌جای به خاطر سپردن گذرواژه، ورود به حساب را با اثر انگشت، تشخیص چهره یا رمز قفل دستگاه تأیید کنید. وب‌سایت چگونه شما را می‌شناسد؟",
+      "language": "fa",
+      "publishedAt": "2026-11-24T18:43:07.122Z",
+      "seoDescription": "با سازوکار کلید عبور، دلیل مقاومت آن در برابر فیشینگ و نکته‌هایی که پیش از فعال کردن آن روی گوشی یا رایانه باید بدانید، آشنا شوید.",
+      "seoTitle": "ورود بدون گذرواژه؛ کلید عبور چیست و چگونه کار می‌کند؟",
+      "slug": {
+        "_type": "slug",
+        "current": "passkeys-explained-passwordless-sign-in-fa"
+      },
+      "tags": [
+        "کلید عبور",
+        "فناوری",
+        "امنیت سایبری",
+        "احراز هویت",
+        "حریم خصوصی دیجیتال"
+      ],
+      "title": "کلید عبور چیست و چگونه جای گذرواژه را می‌گیرد؟",
+      "_type": "post",
+      "_id": "translation-dc4d34e5-898a-45d0-bfc1-af275c68de22-fa",
+      "translation": {
+        "_type": "reference",
+        "_ref": "dc4d34e5-898a-45d0-bfc1-af275c68de22"
+      }
+    }
+  },
+  {
+    "patch": {
+      "id": "dc4d34e5-898a-45d0-bfc1-af275c68de22",
+      "ifRevisionID": "iu4bJtFLVPn2RZ34JFP2vt",
+      "set": {
+        "translation": {
+          "_type": "reference",
+          "_ref": "translation-dc4d34e5-898a-45d0-bfc1-af275c68de22-fa"
+        }
+      }
+    }
+  },
+  {
+    "patch": {
+      "id": "0d977b15-467f-476c-b255-84a361ebcaa5",
+      "ifRevisionID": "6XSVj6mNoY1cJ6DWoTI7Ib",
+      "set": {
+        "translation": {
+          "_type": "reference",
+          "_ref": "15d7d249-4a34-474d-9e84-4e583469ae64"
+        }
+      }
+    }
+  },
+  {
+    "patch": {
+      "id": "941a570d-e149-4549-955d-4fe3c996a402",
+      "ifRevisionID": "Tf5sPVG09CMsUNypI5lKy7",
+      "set": {
+        "translation": {
+          "_type": "reference",
+          "_ref": "b0c5262b-abeb-4088-b285-73ea61ebdedb"
+        }
+      }
+    }
+  }
+]

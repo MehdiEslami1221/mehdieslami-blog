@@ -58,6 +58,21 @@ async function run() {
     for (const [key,value] of Object.entries(params)) args.set('$'+key,JSON.stringify(value));
     return (await request('/data/query/production?'+args)).result;
   }
+  const translationReceipt = 'editorial-receipt-legacy-translations-20261203';
+  if (!await query('count(*[_id == $receipt])', {receipt: translationReceipt})) {
+    const mutations = JSON.parse(await readFile('editorial/legacy-translation-backfill.json','utf8'));
+    for (const {create} of mutations) {
+      if (!create) continue;
+      const collisions = await query('count(*[_type=="post" && language==$lang && slug.current==$slug])', {
+        lang: create.language, slug: create.slug.current
+      });
+      if (collisions) throw Error('Translation slug already exists: '+create.slug.current);
+    }
+    mutations.push({create:{_id:translationReceipt,_type:'editorialReceipt'}});
+    await request('/data/mutate/production?visibility=sync', {
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})
+    });
+  }
   for (const dir of dirs.sort((a,b)=>a.name.localeCompare(b.name))) {
     const base='editorial/'+dir.name+'/';
     const bundle=JSON.parse(await readFile(base+'article.json','utf8'));
