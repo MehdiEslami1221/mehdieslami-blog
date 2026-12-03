@@ -1,0 +1,36 @@
+{
+  "source": "https://github.com/pnpm/pnpm/releases/tag/v12.26.0",
+  "categoryId": "baa3892c-c8a9-41c6-ad65-4e7c7f31f151",
+  "fa": {
+    "title": "با pnpm 12.26 ابزار خط فرمان را هم همراه پروژه نصب کنید",
+    "slug": "pnpm-12-26-project-tools-fa",
+    "excerpt": "گاهی همهٔ بسته‌های پروژه نصب شده‌اند، اما اسکریپت انتشار روی سرور به دستور gh که می‌رسد، متوقف می‌شود. در نسخهٔ تازهٔ pnpm می‌توان ابزار خط فرمان گیت‌هاب را هم در فهرست وابستگی‌های توسعه ثبت کرد.",
+    "sections": [
+      {"heading": "چرا یک دستور روی لپ‌تاپ کار می‌کند و روی سرور پیدا نمی‌شود؟", "paragraphs": ["فرض کنید برای تهیهٔ فهرست تغییرات هر نسخه، اسکریپتی نوشته‌اید که از ابزار خط فرمان گیت‌هاب استفاده می‌کند. آن را با دستور gh فرا می‌خوانید. همکار شما این ابزار را ماه‌ها پیش روی لپ‌تاپش نصب کرده است؛ در نتیجه، هنگام اجرای اسکریپت متوجه نمی‌شود که پروژه به برنامه‌ای خارج از فهرست وابستگی‌هایش تکیه دارد. این کمبود تازه روی یک سرور خالی خود را نشان می‌دهد.", "نسخهٔ ۱۲.۲۶.۰ نرم‌افزار pnpm در ۲ دسامبر ۲۰۲۶ منتشر شد. این نسخه می‌تواند ابزارهایی را که در فهرست aqua معرفی شده‌اند، از فایل‌هایی که ناشر خودِ ابزار منتشر کرده است نصب کند. به این ترتیب، کسی که پروژه را تحویل می‌گیرد می‌تواند از روی فایل‌های آن بفهمد برای کار روی پروژه چه ابزارهایی لازم دارد."]},
+      {"heading": "ابزار گیت‌هاب را به پروژه اضافه کنید", "paragraphs": ["در پوشهٔ پروژه و با نسخهٔ تازهٔ pnpm، دستور زیر را اجرا کنید:", "pnpm add gh@aqua:cli/cli", "در این دستور، gh نامی است که در پروژه به کار می‌برید و cli/cli شناسهٔ ابزار در فهرست aqua است. پس از نصب، بخش devDependencies در فایل package.json را ببینید. نسخهٔ انتخاب‌شده و مشخصات فایل‌های قابل دریافت نیز در pnpm-lock.yaml ثبت می‌شوند. هر دو فایل را همراه تغییر اسکریپت در گیت ثبت کنید تا محیط ساخت هم به همان اطلاعات دسترسی داشته باشد.", "برای یک بررسی ساده، از یک نسخهٔ تازهٔ پروژه شروع کنید. وابستگی‌های توسعه را با pnpm install --frozen-lockfile نصب کنید و سپس pnpm exec gh --version را اجرا کنید. این فرمان نسخهٔ ابزار را نشان می‌دهد و برای این بررسی نیازی به ورود به حساب گیت‌هاب ندارید."]},
+      {"heading": "اگر لپ‌تاپ و سرور یکی نباشند چه می‌شود؟", "paragraphs": ["ممکن است برنامه‌نویس از مک با پردازندهٔ آرم استفاده کند و ساخت نهایی روی سرور لینوکسی با پردازندهٔ x64 انجام شود. برای چنین گروهی، دو پرسش جداگانه مطرح است: مشخصات کدام سکوها باید در فایل قفل ثبت شود و روی دستگاهی که اکنون در اختیار داریم، فایل کدام سکو باید نصب شود؟ در تنظیمات supportedArchitectures، گزینهٔ resolve به پرسش اول و fetch به پرسش دوم پاسخ می‌دهد.", "اگر انتشار پروژه به یک سکوی مشخص وابسته است، آن را در required نیز تعیین کنید. در این صورت، اگر ابزار برای آن سکو فایل قابل دریافت نداشته باشد، pnpm هنگام تعیین وابستگی‌ها خطا می‌دهد. گروه می‌تواند همان موقع ابزار یا سکوی دیگری انتخاب کند، پیش از آنکه نوبت اجرای اسکریپت انتشار برسد."]}
+    ],
+    "tags": ["pnpm", "ابزارهای توسعه", "خط فرمان", "گیت‌هاب"],
+    "sourceLabel": "یادداشت رسمی انتشار pnpm 12.26 در مخزن پروژه",
+    "seoTitle": "نصب ابزار خط فرمان گیت‌هاب همراه پروژه با pnpm 12.26 | مهدی اسلامی",
+    "seoDescription": "با یک مثال عملی، GitHub CLI را در وابستگی‌های توسعه ثبت کنید و ببینید pnpm 12.26 چگونه ابزار مورد نیاز لپ‌تاپ و سرور ساخت را مدیریت می‌کند.",
+    "alt": "جعبه‌ای باز با یک پیچ‌گوشتی زرد و سه سری فلزی متفاوت روی میز کار.",
+    "caption": "تصویرسازی اختصاصی با هوش مصنوعی برای راهنمای انتخاب و نصب ابزارهای پروژه."
+  },
+  "en": {
+    "title": "Install command-line tools alongside your project with pnpm 12.26",
+    "slug": "pnpm-12-26-project-tools",
+    "excerpt": "All packages are installed, but the release script stops when it tries to run gh on a fresh build server. The latest pnpm release lets you declare the GitHub CLI itself as a development dependency.",
+    "sections": [
+      {"heading": "Why a command works on a laptop and goes missing on the server", "paragraphs": ["Imagine a release script that calls the GitHub CLI, gh, to list the changes in each release. A colleague installed the tool on their laptop months ago. The script runs there, giving them little reason to notice that the project relies on a program outside its dependency list. A clean build server exposes the omission.", "Released on December 2, 2026, pnpm 12.26.0 can install tools listed in the aqua registry from archives distributed by the tools’ publishers. Someone taking over the project can now see which utilities it needs by inspecting the project files."]},
+      {"heading": "Add the GitHub CLI to the project", "paragraphs": ["With the new pnpm version, run this from the project directory:", "pnpm add gh@aqua:cli/cli", "Here gh is the name used in the project, and cli/cli identifies the tool in the aqua registry. After installation, look at devDependencies in package.json. The selected version and information about the available downloads are recorded in pnpm-lock.yaml. Commit both files alongside the script change so the build environment has the same inputs.", "For a quick check, start with a fresh checkout. Install development dependencies with pnpm install --frozen-lockfile, then run pnpm exec gh --version. That command reports the tool version without requiring a GitHub login."]},
+      {"heading": "When development and build machines differ", "paragraphs": ["A developer might use an Arm-based Mac while releases are built on an x64 Linux server. The team has two separate decisions to make: which platforms belong in the lockfile, and which downloads should be installed on the current machine? Under supportedArchitectures, resolve answers the first question and fetch answers the second.", "If a release depends on a particular platform, also list it under required. When the tool has no download for that platform, pnpm can then fail during dependency resolution. The team can choose a different tool or build platform before the release script is due to run."]}
+    ],
+    "tags": ["pnpm", "Developer tools", "Command line", "GitHub CLI"],
+    "sourceLabel": "Official pnpm 12.26 release notes in the project repository",
+    "seoTitle": "Install GitHub CLI as a Project Tool With pnpm 12.26 | Mehdi Eslami",
+    "seoDescription": "Declare the GitHub CLI with aqua, check it from a clean checkout, and choose which platforms pnpm records in the lockfile and installs locally.",
+    "alt": "An open tool case with a yellow screwdriver and three interchangeable metal bits on a workbench.",
+    "caption": "Original AI-generated illustration for this guide to selecting and installing project tools."
+  }
+}
