@@ -63,16 +63,6 @@ async function run() {
     const bundle=JSON.parse(await readFile(base+'article.json','utf8'));
     const now=new Date().toISOString();
     const {documents,receipt}=prepare(bundle,'pending',now);
-    // Apply the requested copy edit once, against the reviewed Persian revision.
-    if (receipt === 'editorial-receipt-2322726e4aa9c1a410650fe233d1a52a') {
-      const doc = documents.find(item => item.language === 'fa');
-      const rev = 'dJOlVhT5XRq6b4kiRZufg2';
-      if (await query('count(*[_id == $id && _rev == $rev])', {id:doc._id,rev})) {
-        const {title, excerpt, body, tags, seoTitle, seoDescription} = doc;
-        const set = {title, excerpt, body, tags, seoTitle, seoDescription, 'cover.alt':doc.cover.alt, 'cover.caption':doc.cover.caption};
-        await request('/data/mutate/production?visibility=sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:[{patch:{id:doc._id,ifRevisionID:rev,set}}]})});
-      }
-    }
     if (await query('count(*[_id == $receipt])',{receipt})) continue;
     for (const doc of documents) {
       if (await query('count(*[_type=="post" && language==$lang && slug.current==$slug])',{lang:doc.language,slug:doc.slug.current})) throw Error('Existing article uses this slug: '+doc.slug.current);
