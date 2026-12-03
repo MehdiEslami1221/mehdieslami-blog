@@ -1,0 +1,36 @@
+{
+  "source": "https://kotlinlang.org/docs/whatsnew25.html",
+  "categoryId": "baa3892c-c8a9-41c6-ad65-4e7c7f31f151",
+  "fa": {
+    "title": "کاتلین ۲.۵ برای اندروید؛ چطور مبدأ و مقصد سفر را جابه‌جا نخوانیم؟",
+    "slug": "kotlin-25-android-fa",
+    "excerpt": "اگر مبدأ و مقصد هر دو از نوع متن باشند، ممکن است برنامه بی‌هیچ خطایی نام دو شهر را جابه‌جا نشان دهد. در کاتلین ۲.۵ می‌توانید هنگام خواندن چند ویژگی از یک شیء، آن‌ها را با نام انتخاب کنید. با یک مثال ببینیم چه فرقی می‌کند.",
+    "sections": [
+      {"heading": "یک سفر از رشت به ساری", "paragraphs": ["فرض کنید صفحهٔ بلیت در یک برنامهٔ اندرویدی باید «از رشت به ساری» را نشان دهد. برای نگهداری اطلاعات سفر، یک کلاس داده به نام Trip دارید. ویژگی اول آن origin یا مبدأ است و ویژگی دوم destination یا مقصد. هر دو نام شهر هستند و از نوع String.", "اگر بنویسید val (destination, origin) = trip، کاتلین در حالت پیش‌فرض مقدار اول را در متغیر اول می‌گذارد. پس متغیری که نامش destination است، مقدار «رشت» می‌گیرد. چون هر دو مقدار متن هستند، تفاوتی در نوع آن‌ها وجود ندارد که کامپایلر بابتش خطا بدهد."]},
+      {"heading": "در نسخهٔ ۲.۵ جای val را ببینید", "paragraphs": ["نسخهٔ پایدار کاتلین ۲.۵.۰ در ۲ دسامبر ۲۰۲۶ منتشر شد. یکی از تغییرهای آن، پایدار شدن روشی است که چند ویژگی را در یک خط و بر اساس نامشان از یک شیء می‌خواند. در تنظیم پیش‌فرض این نسخه، شکل قدیمی همچنان بر اساس ترتیب کار می‌کند.", "برای همان سفر بنویسید:" , "(val destination, val origin) = trip", "این بار val داخل پرانتز و پیش از نام هر متغیر آمده است. کاتلین برای destination سراغ ویژگی هم‌نامش می‌رود و «ساری» را برمی‌گرداند؛ origin هم «رشت» می‌ماند. حالا اگر ترتیب تعریف این دو ویژگی در کلاس عوض شود، این خط همچنان نام شهرها را درست می‌خواند. برای آزمودن نتیجه، یک سفر با دو شهر متفاوت بسازید و مقدار هر دو متغیر را بررسی کنید."]},
+      {"heading": "اگر بخشی از برنامه با جاوا نوشته شده باشد چه؟", "paragraphs": ["این شیوهٔ نوشتن مخصوص فایل‌های کاتلین است. اگر صفحهٔ بلیت شما با کاتلین نوشته شده و بخش دیگری از برنامه با جاوا، می‌توانید هر دو را در همان پروژه نگه دارید. کد کاتلین و جاوا می‌توانند یکدیگر را فراخوانی کنند.", "برای امتحان کردن مثال، نسخهٔ کاتلین را در تنظیمات ساخت پروژه بررسی کنید. نصب نسخهٔ تازهٔ Android Studio به‌تنهایی به این معنا نیست که پروژه هم با کاتلین ۲.۵ ساخته می‌شود. از کلاسی کوچک مثل Trip شروع کنید؛ همین دو مقدار کافی است تا تفاوت خواندن بر اساس نام و ترتیب را ببینید."]}
+    ],
+    "tags": ["برنامه‌نویسی اندروید", "کاتلین", "جاوا", "Android Studio"],
+    "sourceLabel": "یادداشت رسمی انتشار کاتلین ۲.۵.۰ و تغییرات زبان",
+    "seoTitle": "کاتلین ۲.۵ در اندروید؛ خواندن ویژگی‌ها با نام | مهدی اسلامی",
+    "seoDescription": "با مثال مبدأ و مقصد سفر ببینید کاتلین ۲.۵ چطور ویژگی‌های یک شیء را بر اساس نام می‌خواند و این قابلیت در پروژهٔ اندرویدی دارای کد جاوا چه کاربردی دارد.",
+    "alt": "نقشهٔ مسیر روی صفحهٔ گوشی با نشان فیروزه‌ای مبدأ و نشان مرجانی مقصد.",
+    "caption": "تصویرسازی اختصاصی با هوش مصنوعی برای مثال مبدأ و مقصد در یک برنامهٔ اندرویدی."
+  },
+  "en": {
+    "title": "Kotlin 2.5 for Android: how to keep a trip’s origin and destination straight",
+    "slug": "kotlin-25-android",
+    "excerpt": "When both city names are strings, a ticket screen can display a route backwards without a type error. Kotlin 2.5 makes name-based destructuring stable. A two-city trip shows exactly what changes.",
+    "sections": [
+      {"heading": "A ticket from Rasht to Sari", "paragraphs": ["Suppose an Android ticket screen should display “From Rasht to Sari.” A data class called Trip holds the journey. Its first property is origin and its second is destination. Both are city names of type String.", "Write val (destination, origin) = trip and, in the default mode, Kotlin assigns the first value to the first variable. The variable named destination now holds Rasht. Both values are strings, so there is no type mismatch for the compiler to report."]},
+      {"heading": "In 2.5, look at where val goes", "paragraphs": ["Kotlin 2.5.0 was released on December 2, 2026. One language feature that became stable lets you unpack several properties from an object by name in a single declaration. In the new default mode, the older syntax still uses position.", "For the same trip, write:", "(val destination, val origin) = trip", "Each val is now inside the parentheses, next to its variable. Kotlin looks up the property named destination and gives you Sari; origin still holds Rasht. Reordering those properties in the class will not change what this line reads. To check the result, construct a trip with two different city names and assert the value of each variable."]},
+      {"heading": "What if the app also uses Java?", "paragraphs": ["The new syntax belongs in a Kotlin file. If your ticket screen is written in Kotlin and another part of the app uses Java, both can stay in the same project. Kotlin and Java code can call each other.", "Before trying the example, check the Kotlin version in the project’s build configuration. Installing a newer Android Studio does not by itself mean the project builds with Kotlin 2.5. A small class such as Trip is enough to see the difference between matching names and relying on positions."]}
+    ],
+    "tags": ["Android development", "Kotlin", "Java", "Android Studio"],
+    "sourceLabel": "Official Kotlin 2.5.0 release notes and language changes",
+    "seoTitle": "Kotlin 2.5 for Android: Name-Based Destructuring | Mehdi Eslami",
+    "seoDescription": "Use a two-city trip to understand name-based destructuring in Kotlin 2.5, spot a positional mix-up, and try the feature in an Android project that also uses Java.",
+    "alt": "A route on a phone map connects a teal origin marker to a coral destination pin.",
+    "caption": "Original AI-generated illustration of the origin and destination in the Android ticket example."
+  }
+}
