@@ -1,0 +1,86 @@
+{
+  "source": "https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released/",
+  "categoryId": "e14db14e-d833-429a-83e5-5f21c35215a1",
+  "fa": {
+    "title": "Spring Tools 5.5.0 منتشر شد؛ پشتیبانی از Codex، Copilot CLI و OpenCode",
+    "slug": "spring-tools-5-5-ai-agents-fa",
+    "excerpt": "افزونه‌ای که برای Claude Code ساخته شده بود، حالا برای سه دستیار دیگر هم نسخه دارد. در پروژه‌های Spring Boot می‌توانید تغییرات ساختار برنامه را با یک نسخه از کد در Git مقایسه کنید.",
+    "sections": [
+      {
+        "heading": "چه چیزی به ابزارهای اسپرینگ اضافه شد؟",
+        "paragraphs": [
+          "تیم اسپرینگ در ۹ دسامبر ۲۰۲۶ از انتشار Spring Tools 5.5.0 خبر داد. در این نسخه، افزونهٔ Claude Code بهبود پیدا کرده و نسخه‌هایی از آن برای Codex، ‏Copilot CLI و OpenCode هم در دسترس است. اگر با یکی از این ابزارها کد می‌نویسید، حالا می‌توانید از امکانات مخصوص اسپرینگ در همان محیط استفاده کنید.",
+          "یکی از کاربردهای افزونه، گزارش خطاها و هشدارهای فایل‌های تنظیمات از طریق پروتکل MCP است. فرض کنید در نام یکی از تنظیمات فایل application.yml اشتباه تایپی دارید. اگر Spring Tools آن را تشخیص بدهد، دستیار می‌تواند موقع بررسی مشکل از همان هشدار شروع کند. پشتیبانی از پروژه‌های چندماژولی Maven هم در این نسخه بهبود پیدا کرده است."
+        ]
+      },
+      {
+        "heading": "بعد از تغییر کد، چه بلایی سر آدرس قبلی آمد؟",
+        "paragraphs": [
+          "فرض کنید در یک سامانهٔ انبارداری، اپلیکیشن اندروید برای دریافت موجودی به مسیر GET /api/stock درخواست می‌فرستد. از دستیار می‌خواهید گزارش گردش کالا را به برنامه اضافه کند. موقع بازبینی کد، بین چند فایل تغییرکرده به یک سؤال می‌رسید. آیا آدرس قبلی هنوز سر جایش است؟",
+          "در نمای ساختار منطقی برنامه (Logical Structure) می‌توانید یک نسخه از کد در Git را مبنا قرار بدهید و ببینید کدام بخش‌های ساختار برنامه اضافه، حذف یا تغییر کرده‌اند. در این مثال، اگر مسیر قبلی حذف شده و GET /api/inventory جای آن را گرفته باشد، می‌دانید قبل از ادغام کد باید کدام تغییر را بررسی کنید. این نما حالا می‌تواند اجزایی را هم نشان بدهد که از وابستگی‌های پروژه می‌آیند."
+        ]
+      },
+      {
+        "heading": "اگر آدرس عوض نشده باشد چه؟",
+        "paragraphs": [
+          "ممکن است همان آدرس جواب بدهد، اما نام فیلد موجودی در پاسخ از quantity به available تغییر کرده باشد. برای همین در این مثال، یک تست هم روی مسیر قبلی اجرا می‌کنم و بررسی می‌کنم که پاسخ هنوز فیلد quantity را با همان نوع داده‌ای برمی‌گرداند که اپلیکیشن انتظار دارد. مقایسهٔ ساختار کمک می‌کند جای تغییر را پیدا کنیم. این تست نشان می‌دهد نسخهٔ قبلی اپلیکیشن هنوز می‌تواند موجودی را بخواند یا نه."
+        ]
+      }
+    ],
+    "tags": [
+      "Spring Tools",
+      "Spring Boot",
+      "Java",
+      "Codex",
+      "Claude Code",
+      "Copilot CLI",
+      "OpenCode"
+    ],
+    "sourceLabel": "اطلاعیهٔ رسمی انتشار Spring Tools 5.5.0 در وبلاگ اسپرینگ",
+    "seoTitle": "Spring Tools 5.5.0 و پشتیبانی از Codex و Copilot CLI | مهدی اسلامی",
+    "seoDescription": "امکانات جدید Spring Tools برای دستیارهای کدنویسی و مقایسهٔ ساختار پروژه با Git را با مثالی از تغییر مسیر API در Spring Boot بررسی می‌کنیم.",
+    "alt": "برگی سبز روی تراشه‌ای که با چهار مسیر نورانی به قطعات اطراف متصل شده است.",
+    "caption": "تصویر مفهومی ارتباط ابزارهای اسپرینگ با چهار دستیار کدنویسی، ساخته‌شده با هوش مصنوعی."
+  },
+  "en": {
+    "title": "Spring Tools 5.5.0 brings its Claude Code plugin to Codex, Copilot CLI and OpenCode",
+    "slug": "spring-tools-5-5-ai-agents",
+    "excerpt": "Spring developers can now use the plugin with three more coding agents. A new Git comparison in the Logical Structure view also helps reviewers spot changes to a Spring Boot application.",
+    "sections": [
+      {
+        "heading": "Spring diagnostics reach more coding agents",
+        "paragraphs": [
+          "On December 9, 2026, the Spring team released Spring Tools 5.5.0. The release improves the existing Claude Code plugin and adds variants for Codex, Copilot CLI and OpenCode. Developers who use one of those tools can now bring Spring-specific diagnostics into their usual coding sessions.",
+          "Take a typo in a property name in application.yml. If Spring Tools flags it, the plugin can report the diagnostic to the agent through the Model Context Protocol (MCP). That gives the agent a specific warning to investigate when you ask why a setting seems to have no effect. The release also improves support for multi-module Maven workspaces."
+        ]
+      },
+      {
+        "heading": "Did the old endpoint survive the edit?",
+        "paragraphs": [
+          "Imagine an Android warehouse app that calls GET /api/stock to display inventory. You ask a coding agent to add a stock movement report. Several files change. As you review the patch, one question matters to everyone still running the current app. Can it reach the original endpoint?",
+          "The Logical Structure view can now compare the application’s structure against a Git baseline. If the patch removes GET /api/stock and introduces GET /api/inventory, that pair of changes tells you where to look before merging. The view can also include elements from project dependencies."
+        ]
+      },
+      {
+        "heading": "An unchanged route can still break a client",
+        "paragraphs": [
+          "Suppose the original URL still works, but the response now calls the stock count available instead of quantity. For this change, I’d also run a test against the old route and check that the response still contains quantity with the data type the app expects. The structural comparison helps narrow the review. The test checks a part of the API contract the Android client relies on."
+        ]
+      }
+    ],
+    "tags": [
+      "Spring Tools",
+      "Spring Boot",
+      "Java",
+      "Codex",
+      "Claude Code",
+      "Copilot CLI",
+      "OpenCode"
+    ],
+    "sourceLabel": "Read the Spring team’s official Spring Tools 5.5.0 release announcement",
+    "seoTitle": "Spring Tools 5.5.0 adds Codex, Copilot CLI and OpenCode support",
+    "seoDescription": "See how Spring Tools 5.5.0 shares configuration diagnostics with coding agents and helps review Spring Boot API changes against a Git baseline.",
+    "alt": "A green leaf grows from a processor connected to four modules by glowing circuit traces.",
+    "caption": "AI-generated illustration of Spring Tools connecting to four coding assistants."
+  }
+}
