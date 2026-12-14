@@ -1,3 +1,4 @@
+import { PageFrame } from "./shell";
 import { Comments } from "./comments";
 import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
@@ -150,7 +151,7 @@ export function Article({ post }: { post: Post }) {
     ...(post.cover ? { image: post.cover.url } : {}),
   };
   return (
-    <>
+    <PageFrame lang={lang} translation={post.translation}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -163,16 +164,6 @@ export function Article({ post }: { post: Post }) {
           <Link href={homePath(lang)}>{fa ? "نوشته‌ها" : "Journal"}</Link>
           <span>/</span>
           <span>{categoryLabel(post, lang)}</span>
-          {post.translation && (
-            <Link
-              className="article-translation"
-              href={articlePath(post.translation)}
-              hrefLang={post.translation.language}
-              lang={post.translation.language}
-            >
-              {fa ? "Read in English" : "خواندن به فارسی"}
-            </Link>
-          )}
         </div>
         <header className="article-header">
           <div className="eyebrow">
@@ -275,6 +266,6 @@ export function Article({ post }: { post: Post }) {
           </aside>
         </div>
       </article>
-    </>
+    </PageFrame>
   );
 }

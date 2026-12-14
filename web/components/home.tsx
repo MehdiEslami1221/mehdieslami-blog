@@ -1,3 +1,4 @@
+import { PageFrame } from "./shell";
 import { JournalBackground } from "./journal-background";
 import {
   listedPosts,
@@ -27,7 +28,7 @@ export function Home({ lang }: { lang: Lang }) {
     },
   };
   return (
-    <>
+    <PageFrame lang={lang}>
       <JournalBackground />
       <script
         type="application/ld+json"
@@ -172,6 +173,6 @@ export function Home({ lang }: { lang: Lang }) {
           </div>
         </aside>
       </div>
-    </>
+    </PageFrame>
   );
 }

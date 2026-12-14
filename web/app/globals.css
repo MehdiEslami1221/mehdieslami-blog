@@ -976,14 +976,6 @@ html[dir="rtl"] .article-actions > a svg {
 .article-breadcrumb > a {
   color: var(--accent);
 }
-.article-breadcrumb > .article-translation {
-  margin-inline-start: auto;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .article-header {
   max-width: 900px;
   margin: 55px auto 40px;

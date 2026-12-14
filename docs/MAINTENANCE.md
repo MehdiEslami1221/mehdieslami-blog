@@ -52,7 +52,7 @@ Raster covers use viewport-sized WebP sources and JPEG fallbacks. The article re
 
 `web/lib/post-list.mjs` chooses the homepage cards. A published translation in the interface language replaces the other-language card; without one, the original article remains visible. Deduplication handles a reference in either direction. Foreign-language titles and excerpts retain their original `lang` and `dir`, and a badge identifies their language. Sort order uses `publishedAt`.
 
-The header language switch opens the other homepage. It does not automatically switch to a translated article. Article routes and RSS still use the actual content language; do not generate English article routes for Persian text just to fill a listing.
+PageFrame renders one language switch in the header. On articles it opens the normalized published translation if available. Otherwise it opens the other homepage, as it does on both indexes. Article routes and RSS still use the actual content language; do not generate English article routes for Persian text just to fill a listing.
 
 Articles link to up to two other published posts in the same language with a shared category or tag. Shared matches determine priority, then publication date. Portfolio navigation preserves the interface language.
 

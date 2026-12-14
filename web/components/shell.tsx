@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import {
+  articlePath,
+  type Post,
   asset,
   homePath,
   portfolioURL,
@@ -79,55 +81,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
           {fa ? "رفتن به محتوا" : "Skip to content"}
         </a>
         <div className="ambient" aria-hidden="true" />
-        <header className="site-header wrap">
-          <a
-            href={portfolioURL(lang)}
-            className="brand"
-            aria-label={fa ? "وب‌سایت مهدی اسلامی" : "Mehdi Eslami website"}
-          >
-            <img
-              src={asset("/assets/logo.svg")}
-              width="52"
-              height="40"
-              alt=""
-            />
-            <span>
-              {fa ? "مهدی اسلامی" : "MEHDI ESLAMI"}
-              <small>
-                {fa ? "یادداشت‌ها و تجربه‌ها" : "NOTES & EXPERIENCES"}
-              </small>
-            </span>
-          </a>
-          <nav aria-label={fa ? "منوی اصلی" : "Main navigation"}>
-            <Link href={homePath(lang)}>
-              {fa ? "نوشته‌ها" : "Journal"}
-              <i />
-            </Link>
-            <a href={portfolioURL(lang) + "#work"}>
-              {fa ? "نمونه‌کارها" : "Projects"}
-            </a>
-            <a href={portfolioURL(lang) + "#about"}>
-              {fa ? "دربارهٔ من" : "About"}
-            </a>
-          </nav>
-          <div className="header-actions">
-            <a
-              className="rss-icon"
-              href={asset(`${fa ? "" : "/en"}/feed.xml`)}
-              aria-label={fa ? "خوراک RSS فارسی" : "English RSS feed"}
-            >
-              <Icon name="rss" />
-            </a>
-            <Link
-              className="language-button"
-              href={homePath(fa ? "en" : "fa")}
-              lang={fa ? "en" : "fa"}
-            >
-              {fa ? "EN" : "فارسی"}
-            </Link>
-          </div>
-        </header>
-        <main id="main">{children}</main>
+        {children}
         <footer className="site-footer wrap">
           <div className="footer-top">
             <Link href={homePath(lang)} className="footer-brand">
@@ -169,5 +123,73 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
         </footer>
       </body>
     </html>
+  );
+}
+
+export function PageFrame({
+  lang,
+  translation,
+  children,
+}: {
+  lang: Lang;
+  translation?: Post["translation"];
+  children: ReactNode;
+}) {
+  const fa = lang === "fa";
+  const target = translation?.language ?? (fa ? "en" : "fa");
+  return (
+    <>
+      <header className="site-header wrap">
+        <a
+          href={portfolioURL(lang)}
+          className="brand"
+          aria-label={fa ? "وب‌سایت مهدی اسلامی" : "Mehdi Eslami website"}
+        >
+          <img
+            src={asset("/assets/logo.svg")}
+            width="52"
+            height="40"
+            alt=""
+          />
+          <span>
+            {fa ? "مهدی اسلامی" : "MEHDI ESLAMI"}
+            <small>
+              {fa ? "یادداشت‌ها و تجربه‌ها" : "NOTES & EXPERIENCES"}
+            </small>
+          </span>
+        </a>
+        <nav aria-label={fa ? "منوی اصلی" : "Main navigation"}>
+          <Link href={homePath(lang)}>
+            {fa ? "نوشته‌ها" : "Journal"}
+            <i />
+          </Link>
+          <a href={portfolioURL(lang) + "#work"}>
+            {fa ? "نمونه‌کارها" : "Projects"}
+          </a>
+          <a href={portfolioURL(lang) + "#about"}>
+            {fa ? "دربارهٔ من" : "About"}
+          </a>
+        </nav>
+        <div className="header-actions">
+          <a
+            className="rss-icon"
+            href={asset(`${fa ? "" : "/en"}/feed.xml`)}
+            aria-label={fa ? "خوراک RSS فارسی" : "English RSS feed"}
+          >
+            <Icon name="rss" />
+          </a>
+          <Link
+            className="language-button"
+            href={translation ? articlePath(translation) : homePath(target)}
+            hrefLang={target}
+            lang={target}
+            title={translation ? (fa ? "Read in English" : "خواندن به فارسی") : undefined}
+          >
+            {fa ? "EN" : "فارسی"}
+          </Link>
+        </div>
+      </header>
+      <main id="main">{children}</main>
+    </>
   );
 }
