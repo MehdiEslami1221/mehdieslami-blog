@@ -1936,3 +1936,73 @@ body:has(.journal-atmosphere) > .ambient { display: none; }
   .journal-light-source, .journal-reflection { display: none; }
 }
 @media print { .journal-atmosphere, .journal-reflection { display: none; } }
+
+/* Journal navigation */
+.archive-status { padding: 48px 0; color: var(--muted); }
+.pager {
+  --key-size: 44px;
+  position: relative;
+  margin-block-start: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 21px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(110deg, #162016de, #0d130ef5);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.pager-meter {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #d3efbf0c;
+}
+.pager-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 14px #bdf66a66;
+}
+.pager-info { display: grid; gap: 2px; font-size: 14px; }
+.pager-info span { font-size: 12px; color: #b1bfae; }
+.pager-keys { display: flex; align-items: center; gap: 6px; }
+.pager-key {
+  display: grid;
+  place-items: center;
+  width: var(--key-size);
+  height: var(--key-size);
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  padding: 0;
+  text-decoration: none;
+  transition: background .16s, border-color .16s;
+}
+.pager-key:is(.prev,.next) { border-color: #cee7bb36; color: var(--accent); }
+[dir="rtl"] .pager-key.next svg, [dir="ltr"] .pager-key.prev svg { transform: scaleX(-1); }
+.pager-key:is(a,button:enabled):hover { background: #bdf66a12; border-color: #bdf66a88; }
+.pager-key:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pager-key[aria-current] {
+  background: var(--accent);
+  color: #102005;
+  font-weight: 700;
+  box-shadow: 0 3px 16px #bdf66a1f;
+}
+.pager-key:disabled { opacity: .32; cursor: default; }
+.journal-main { container-type: inline-size; }
+@container (max-width: 485px) {
+  .pager { padding: 16px 10px 12px; gap: 12px; justify-content: center; }
+  .pager-info { display: flex; width: 100%; justify-content: space-between; align-items: center; padding-inline: 5px; }
+  .pager-keys { width: 100%; gap: 4px; justify-content: center; }
+  .pager-key.prev { margin-inline-end: auto; }
+  .pager-key.next { margin-inline-start: auto; }
+}
+@media print { .pager { display: none; } }

@@ -1,3 +1,4 @@
+import { archivePath, pageNumbers, bounds } from "../web/lib/pagination.mjs";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { rss, postPath, escapeXML } from "./content-core.mjs";
 import { postListing } from "../web/lib/post-list.mjs";
@@ -33,9 +34,27 @@ for (const post of posts) {
   )
     throw new Error(`Article was not exported correctly: ${path}`);
 }
+// Fail before deployment if an archive page or its on-demand search data is missing.
+for (const lang of ["fa", "en"]) {
+  const list = postListing(posts, lang);
+  const index = JSON.parse(await readFile("web/out/archive-" + lang + ".json", "utf8"));
+  if (index.length !== list.length || index.some((card, i) => "body" in card || card._id !== list[i]._id))
+    throw new Error("Invalid search index: " + lang);
+  await rm("web/out" + archivePath(lang, 1) + "page/_empty", { recursive: true, force: true });
+  for (const page of [1, ...pageNumbers(list.length)]) {
+    const path = archivePath(lang, page);
+    const html = await readFile("web/out" + path + "index.html", "utf8");
+    const [start, end] = bounds(page);
+    if ((html.match(/<a\b[^>]*class="post-card\b/g) ?? []).length !== list.slice(start, end).length)
+      throw new Error("Incorrect journal card count: " + path);
+  }
+}
 const urls = [
-  { path: "/" },
-  { path: "/en/" },
+  ...["fa", "en"].flatMap(lang =>
+    [1, ...pageNumbers(postListing(posts, lang).length)].map(page => ({
+      path: archivePath(lang, page),
+    }))
+  ),
   ...posts.map((p) => ({
     path: postPath(p),
     lastmod: p._updatedAt || p.publishedAt,

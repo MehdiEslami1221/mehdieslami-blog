@@ -1,3 +1,4 @@
+import { archivePath } from "@/lib/pagination.mjs";
 import Link from "next/link";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
@@ -129,9 +130,11 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
 export function PageFrame({
   lang,
   translation,
+  archivePage = 1,
   children,
 }: {
   lang: Lang;
+  archivePage?: number;
   translation?: Post["translation"];
   children: ReactNode;
 }) {
@@ -180,7 +183,7 @@ export function PageFrame({
           </a>
           <Link
             className="language-button"
-            href={translation ? articlePath(translation) : homePath(target)}
+            href={translation ? articlePath(translation) : archivePath(target, archivePage)}
             hrefLang={target}
             lang={target}
             title={translation ? (fa ? "Read in English" : "خواندن به فارسی") : undefined}

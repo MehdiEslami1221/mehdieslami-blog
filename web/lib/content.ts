@@ -37,33 +37,10 @@ export const posts = data.posts as Post[];
 export const siteURL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://blog.mehdieslami.ir"
 ).replace(/\/$/, "");
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-export const asset = (path: string) => `${basePath}${path}`;
-export const homePath = (lang: Lang) => (lang === "en" ? "/en/" : "/");
-export const portfolioURL = (lang: Lang) =>
-  lang === "fa" ? "https://mehdieslami.ir/fa/" : "https://mehdieslami.ir/";
-export const articlePath = (post: Pick<Post, "language" | "slug">) =>
-  `${post.language === "en" ? "/en" : ""}/posts/${encodeURIComponent(post.slug)}/`;
+export * from "./card";
 export const byLanguage = (lang: Lang) =>
   posts.filter((p) => p.language === lang);
 export const listedPosts = (lang: Lang) => postListing(posts, lang);
-export const dateLabel = (date: string, lang: Lang) =>
-  new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(date));
-export const number = (value: number, lang: Lang) =>
-  new Intl.NumberFormat(lang).format(value);
-export const categoryLabel = (post: Post, lang: Lang) =>
-  post.category
-    ? lang === "fa"
-      ? post.category.titleFa
-      : post.category.titleEn
-    : lang === "fa"
-      ? "یادداشت"
-      : "Notes";
 export const safeLink = (value?: string) => {
   try {
     const u = new URL(value || "");

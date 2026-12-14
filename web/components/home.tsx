@@ -1,24 +1,30 @@
+import { cardFor } from "@/lib/archive";
+import { archivePath, bounds } from "@/lib/pagination.mjs";
 import { PageFrame } from "./shell";
 import { JournalBackground } from "./journal-background";
 import {
+  categoryLabel,
   listedPosts,
   asset,
   siteURL,
-  homePath,
   portfolioURL,
   type Lang,
 } from "@/lib/content";
 import { Journal } from "./journal";
 import { Icon } from "./icons";
-export function Home({ lang }: { lang: Lang }) {
+export function Home({ lang, page = 1 }: { lang: Lang; page?: number }) {
   const fa = lang === "fa",
     posts = listedPosts(lang);
+  const categories = [...new Map(posts.flatMap(post => post.category
+    ? [[post.category.slug, { slug: post.category.slug, title: categoryLabel(post, lang) }] as const]
+    : [])).values()];
+  const [start, end] = bounds(page);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": siteURL + "/#blog",
     name: fa ? "نوشته‌های مهدی اسلامی" : "Mehdi Eslami — Journal",
-    url: siteURL + homePath(lang),
+    url: siteURL + archivePath(lang, page),
     inLanguage: lang,
     author: {
       "@type": "Person",
@@ -28,7 +34,7 @@ export function Home({ lang }: { lang: Lang }) {
     },
   };
   return (
-    <PageFrame lang={lang}>
+    <PageFrame lang={lang} archivePage={page}>
       <JournalBackground />
       <script
         type="application/ld+json"
@@ -109,7 +115,7 @@ export function Home({ lang }: { lang: Lang }) {
                 {fa ? "از این دفتر" : "FROM THE JOURNAL"}
               </p>
               <h2 id="journal-title">
-                {fa ? "تازه‌ترین نوشته‌ها" : "Recent writing"}
+                {page === 1 ? (fa ? "تازه‌ترین نوشته‌ها" : "Recent writing") : (fa ? "آرشیو نوشته‌ها" : "Journal archive")}
                 <span>.</span>
               </h2>
             </div>
@@ -120,7 +126,8 @@ export function Home({ lang }: { lang: Lang }) {
               <Icon name="rss" width="16" /> RSS
             </a>
           </div>
-          <Journal lang={lang} posts={posts} />
+          <Journal key={page} lang={lang} page={page} total={posts.length}
+            categories={categories} posts={posts.slice(start, end).map(cardFor)} />
         </section>
         <aside className="journal-aside">
           <div className="author-card journal-lit-panel">

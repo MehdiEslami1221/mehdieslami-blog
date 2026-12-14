@@ -205,3 +205,7 @@ Keep the one-pixel rim/local fill faint and proximity-based. Observers invalidat
 ## Safe update and rollback
 
 Start from the latest `main` and keep changes within the requested feature. Review source and lockfile changes, preserve public routes and the version-1 portfolio feed, and run the relevant checks above. Do not edit ignored CMS snapshots or `web/out/` as source. Static frontend rollback can use a reviewed revert and the normal publication workflow; a rebuild still reads current eligible Sanity content. A code revert does not rewind CMS documents, D1 votes/comments or private settings. Database migrations therefore need compatibility review before deployment rather than an assumption that reverting HTML undoes stored data. Keep account-setting observations separate from verified repository behavior.
+
+## Journal pagination
+
+The first page shows a lead and four cards. Subsequent static pages at `/page/2/` and `/en/page/2/` show up to six cards. The header preserves the archive page across languages. Only the visible summaries enter the journal props. Search and category filters load the selected language's body-free `/archive-{lang}.json` on demand and paginate matches locally. Pagination math lives in `web/lib/pagination.mjs`. The export checks page sizes and search indexes before deployment.

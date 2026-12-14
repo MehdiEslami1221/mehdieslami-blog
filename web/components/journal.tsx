@@ -1,14 +1,17 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import Link from "next/link";
 import {
   articlePath,
   dateLabel,
   number,
   categoryLabel,
-  type Post,
-  type Lang,
-} from "@/lib/content";
+  type Card,
+  asset,
+} from "@/lib/card";
+import type { Lang } from "@/lib/content";
+import { bounds, pageCount } from "@/lib/pagination.mjs";
+import { Pager } from "./pager";
 import { Icon } from "./icons";
 import { CoverImage } from "./cover-image";
 const normalize = (value: string) =>
@@ -19,47 +22,82 @@ const normalize = (value: string) =>
     .toLocaleLowerCase()
     .replace(/\s+/g, " ")
     .trim();
-export function Journal({ posts, lang }: { posts: Post[]; lang: Lang }) {
-  const fa = lang === "fa",
-    [query, setQuery] = useState(""),
-    [category, setCategory] = useState("all");
-  const categories = [
-    ...new Map(
-      posts
-        .filter((p) => p.category)
-        .map((p) => [
-          p.category!.slug,
-          { slug: p.category!.slug, title: categoryLabel(p, lang) },
-        ]),
-    ).values(),
-  ];
-  const results = useMemo(
-    () =>
-      posts.filter(
-        (p) =>
-          (category === "all" || p.category?.slug === category) &&
-          normalize(
-            [p.title, p.excerpt, ...p.tags, categoryLabel(p, lang)].join(" "),
-          ).includes(normalize(query)),
-      ),
-    [posts, query, category, lang],
-  );
+export function Journal({ posts, lang, total, categories, page }: {
+  posts: Card[];
+  lang: Lang;
+  total: number;
+  categories: { slug: string; title: string }[];
+  page: number;
+}) {
+  const fa = lang === "fa";
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("all");
+  const [filteredPage, setFilteredPage] = useState(1);
+  const [archive, setArchive] = useState<Card[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const pending = useRef(false);
+  const toolbar = useRef<HTMLDivElement>(null);
+  const term = normalize(query);
+  const filtering = !!term || category !== "all";
+  const current = filtering ? filteredPage : page;
+
+  async function loadArchive() {
+    if (archive || pending.current || total === posts.length) return;
+    pending.current = true;
+    setFailed(false);
+    try {
+      const response = await fetch(asset("/archive-" + lang + ".json"), { cache: "no-cache" });
+      if (!response.ok) throw new Error();
+      const cards = await response.json();
+      if (!Array.isArray(cards)) throw new Error();
+      setArchive(cards);
+    } catch {
+      setFailed(true);
+    } finally {
+      pending.current = false;
+    }
+  }
+
+  function filter(text: string, slug: string) {
+    setFilteredPage(1);
+    setQuery(text);
+    setCategory(slug);
+    if (normalize(text) || slug !== "all") void loadArchive();
+  }
+
+  const waiting = filtering && !archive && total !== posts.length;
+  const results = useMemo(() => {
+    if (!filtering) return posts;
+    return (archive ?? posts).filter(p =>
+      (category === "all" || p.category?.slug === category) &&
+      normalize([p.title, p.excerpt, ...p.tags, categoryLabel(p, lang)].join(" ")).includes(term)
+    );
+  }, [archive, posts, term, category, lang, filtering]);
+  const count = filtering ? results.length : total;
+  const [start, end] = bounds(current, filtering);
+  const visible = filtering ? results.slice(start, end) : posts;
+  const featured = current === 1 && !filtering;
+  function changePage(next: number) {
+    setFilteredPage(next);
+    toolbar.current?.focus({ preventScroll: true });
+    toolbar.current?.scrollIntoView({ block: "start" });
+  }
   return (
     <>
-      {posts.some((post) => post.language !== lang) && (
+      {!waiting && visible.some((post) => post.language !== lang) && (
         <p className="language-note">
           {fa
             ? "نوشته‌ها به زبان اصلی نمایش داده می‌شوند."
             : "Posts are shown in their original language."}
         </p>
       )}
-      <div className="journal-toolbar">
+      <div className="journal-toolbar" ref={toolbar} tabIndex={-1}>
         <label className="search-field">
           <Icon name="search" width="18" />
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => filter(e.target.value, category)}
             placeholder={fa ? "جست‌وجو در نوشته‌ها…" : "Search the journal…"}
             aria-label={fa ? "جست‌وجو در نوشته‌ها" : "Search posts"}
             disabled={!posts.length}
@@ -67,7 +105,7 @@ export function Journal({ posts, lang }: { posts: Post[]; lang: Lang }) {
           {query && (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => filter("", category)}
               aria-label={fa ? "پاک‌کردن جست‌وجو" : "Clear search"}
             >
               <Icon name="close" width="16" />
@@ -75,7 +113,7 @@ export function Journal({ posts, lang }: { posts: Post[]; lang: Lang }) {
           )}
         </label>
         <span className="article-count" aria-live="polite">
-          {number(results.length, lang)} {fa ? "نوشته" : "posts"}
+          {waiting ? "…" : number(count, lang)} {fa ? "نوشته" : count === 1 ? "post" : "posts"}
         </span>
       </div>
       {categories.length > 0 && (
@@ -86,7 +124,7 @@ export function Journal({ posts, lang }: { posts: Post[]; lang: Lang }) {
         >
           <button
             aria-pressed={category === "all"}
-            onClick={() => setCategory("all")}
+            onClick={() => filter(query, "all")}
           >
             {fa ? "همه" : "All writing"}
           </button>
@@ -94,84 +132,98 @@ export function Journal({ posts, lang }: { posts: Post[]; lang: Lang }) {
             <button
               key={c.slug}
               aria-pressed={category === c.slug}
-              onClick={() => setCategory(c.slug)}
+              onClick={() => filter(query, c.slug)}
             >
               {c.title}
             </button>
           ))}
         </div>
       )}
-      {results.length ? (
-        <div className="posts-grid">
-          {results.map((post, i) => (
-            <Link
-              className={`post-card journal-lit-panel ${i === 0 && !query && category === "all" ? "featured-card" : ""}`}
-              href={articlePath(post)}
-              key={post._id}
-            >
-              <span className="journal-reflection" aria-hidden="true" />
-              {post.cover ? (
-                <div className="post-cover">
-                  <CoverImage
-                    cover={post.cover}
-                    variant={i === 0 && !query && category === "all" ? "featured" : "card"}
-                    loading={i ? "lazy" : "eager"}
-                  />
-                </div>
-              ) : (
-                <div className="post-cover code-cover" aria-hidden="true">
-                  <span className="cover-category">
-                    {post.category?.slug || "notes"}
-                  </span>
-                  <span className="cover-symbol">
-                    {["{ }", "</>", "( )"][i % 3]}
-                  </span>
-                  <span className="cover-brand">ME / JOURNAL</span>
-                </div>
-              )}
-              <div className="post-info">
-                <div className="post-category">
-                  <span>{categoryLabel(post, lang)}</span>
-                  {post.language !== lang && (
-                    <span
-                      className="post-language"
-                      lang={post.language}
-                      dir={post.language === "fa" ? "rtl" : "ltr"}
-                    >
-                      {post.language === "fa" ? "فارسی" : "English"}
-                    </span>
-                  )}
-                  {i === 0 && !query && category === "all" && (
-                    <small>{fa ? "تازه‌ترین" : "LATEST NOTE"}</small>
-                  )}
-                </div>
-                <h3
-                  lang={post.language}
-                  dir={post.language === "fa" ? "rtl" : "ltr"}
-                >
-                  {post.title}
-                </h3>
-                <p
-                  lang={post.language}
-                  dir={post.language === "fa" ? "rtl" : "ltr"}
-                >
-                  {post.excerpt}
-                </p>
-                <div className="post-meta">
-                  <time dateTime={post.publishedAt}>
-                    {dateLabel(post.publishedAt, lang)}
-                  </time>
-                  <i />
-                  <span>
-                    {number(post.readingMinutes, lang)}{" "}
-                    {fa ? "دقیقه مطالعه" : "min read"}
-                  </span>
-                  <Icon name="arrow" width="18" />
-                </div>
-              </div>
-            </Link>
-          ))}
+      {waiting ? (
+        <div className="archive-status" role="status">
+          {failed ? (
+            <button type="button" className="text-action" onClick={loadArchive}>
+              {fa ? "آرشیو بارگیری نشد. تلاش دوباره" : "Archive unavailable. Retry"}
+            </button>
+          ) : fa ? "در حال جست‌وجو…" : "Searching…"}
         </div>
+      ) : visible.length ? (
+        <>
+          <div className="posts-grid">
+            {visible.map((post, i) => (
+              <Link
+                className={`post-card journal-lit-panel ${i === 0 && featured ? "featured-card" : ""}`}
+                prefetch={false}
+                href={articlePath(post)}
+                key={post._id}
+              >
+                <span className="journal-reflection" aria-hidden="true" />
+                {post.cover ? (
+                  <div className="post-cover">
+                    <CoverImage
+                      cover={post.cover}
+                      variant={i === 0 && featured ? "featured" : "card"}
+                      loading={i ? "lazy" : "eager"}
+                    />
+                  </div>
+                ) : (
+                  <div className="post-cover code-cover" aria-hidden="true">
+                    <span className="cover-category">
+                      {post.category?.slug || "notes"}
+                    </span>
+                    <span className="cover-symbol">
+                      {["{ }", "</>", "( )"][i % 3]}
+                    </span>
+                    <span className="cover-brand">ME / JOURNAL</span>
+                  </div>
+                )}
+                <div className="post-info">
+                  <div className="post-category">
+                    <span>{categoryLabel(post, lang)}</span>
+                    {post.language !== lang && (
+                      <span
+                        className="post-language"
+                        lang={post.language}
+                        dir={post.language === "fa" ? "rtl" : "ltr"}
+                      >
+                        {post.language === "fa" ? "فارسی" : "English"}
+                      </span>
+                    )}
+                    {i === 0 && featured && (
+                      <small>{fa ? "تازه‌ترین" : "LATEST NOTE"}</small>
+                    )}
+                  </div>
+                  <h3
+                    lang={post.language}
+                    dir={post.language === "fa" ? "rtl" : "ltr"}
+                  >
+                    {post.title}
+                  </h3>
+                  <p
+                    lang={post.language}
+                    dir={post.language === "fa" ? "rtl" : "ltr"}
+                  >
+                    {post.excerpt}
+                  </p>
+                  <div className="post-meta">
+                    <time dateTime={post.publishedAt}>
+                      {dateLabel(post.publishedAt, lang)}
+                    </time>
+                    <i />
+                    <span>
+                      {number(post.readingMinutes, lang)}{" "}
+                      {fa ? "دقیقه مطالعه" : "min read"}
+                    </span>
+                    <Icon name="arrow" width="18" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <Pager lang={lang} current={current} pages={pageCount(count, filtering)}
+            first={start + 1} last={Math.min(end, count)} total={count}
+            onSelect={filtering ? changePage : undefined} />
+        </>
       ) : (
         <div className="empty-journal journal-lit-panel">
           <span className="journal-reflection" aria-hidden="true" />
@@ -203,8 +255,7 @@ export function Journal({ posts, lang }: { posts: Post[]; lang: Lang }) {
             <button
               className="text-action"
               onClick={() => {
-                setQuery("");
-                setCategory("all");
+                filter("", "all");
               }}
             >
               {fa ? "نمایش همهٔ نوشته‌ها" : "Show all writing"}

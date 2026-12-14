@@ -112,3 +112,7 @@ See [README.fa.md](README.fa.md) for the Persian guide and [AGENTS.md](AGENTS.md
 Both journal interfaces show untranslated posts in their original language, with a language label and native text direction. Published linked translations replace duplicate cards in the preferred interface language. The export also writes `latest-posts.json` for the portfolio, containing up to four latest entries per interface, public metadata only. The portfolio reads it after each blog deployment without its own rebuild. RSS remains separated by article language.
 
 The notebook and the homepage binary/editorial field use CSS motion. One shared signal supplies subtle proximity reflections on homepage panels, with cached bounds and a capped client update loop. Motion respects the system's reduced-motion preference. The article copy-link action sits beside the return link at the end of each article, with an inline status or copyable URL when clipboard access is unavailable, so it cannot cover footer links.
+
+## Journal pagination
+
+The first page shows a lead and four cards. Subsequent static pages at `/page/2/` and `/en/page/2/` show up to six cards. The header preserves the archive page across languages. Only the visible summaries enter the journal props. Search and category filters load the selected language's body-free `/archive-{lang}.json` on demand and paginate matches locally. Pagination math lives in `web/lib/pagination.mjs`. The export checks page sizes and search indexes before deployment.
