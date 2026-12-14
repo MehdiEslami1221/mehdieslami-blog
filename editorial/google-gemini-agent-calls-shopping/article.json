@@ -1,0 +1,96 @@
+{
+  "source": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+  "categoryId": "468b9e78-dea4-4dd3-9726-d430462de3fb",
+  "fa": {
+    "title": "دستیار جدید گوگل به‌جای شما تلفن می‌زند، قیمت می‌گیرد و نوبت رزرو می‌کند",
+    "slug": "google-gemini-agent-calls-shopping-fa",
+    "excerpt": "با Gemini Agent می‌توانید پیگیری یک خرید یا هماهنگی با تعمیرگاه را به گوگل بسپارید و نتیجه را در همان گفت‌وگو ببینید. البته دسترسی به تماس تلفنی و پرداخت به محل زندگی‌تان بستگی دارد.",
+    "sections": [
+      {
+        "heading": "«بپرس باتری رو دارن و امروز عوضش می‌کنن؟»",
+        "paragraphs": [
+          "فرض کنید باتری لپ‌تاپتان خراب شده و فردا صبح برای یک جلسه به آن نیاز دارید. در سایت چند تعمیرگاه قیمت باتری را پیدا می‌کنید، اما هنوز دو سؤال بی‌جواب مانده است. کدام تعمیرگاه همین حالا باتریِ مدل شما را دارد و کدام‌یک تا عصر آن را تعویض می‌کند؟",
+          "گوگل ۱۴ دسامبر ۲۰۲۶ از نسخهٔ تازهٔ Gemini Agent رونمایی کرد. به گفتهٔ گوگل، می‌توانید از این دستیار بخواهید با کسب‌وکارها تماس بگیرد، موجودی کالا و هزینهٔ خدمات را بپرسد و برایتان وقت بگیرد. خلاصهٔ مکالمه هم در همان گفت‌وگو ظاهر می‌شود. در مثال باتری، می‌توانید اول هزینهٔ قطعه و اجرت را جداگانه بپرسید و بعد تصمیم بگیرید از کدام تعمیرگاه وقت بگیرید."
+        ]
+      },
+      {
+        "heading": "اگر وسط کار برنامه‌تان عوض شد چه؟",
+        "paragraphs": [
+          "در بخش جدید Agent می‌توانید گفت‌وگو را از جایی که رها کرده‌اید ادامه بدهید. مثلاً اگر جلسه‌ای به برنامهٔ امروزتان اضافه شد، کافی است در همان گفت‌وگو بنویسید «فقط بعد از ساعت چهار می‌تونم برم». دیگر لازم نیست مدل لپ‌تاپ و جزئیات درخواست را از اول توضیح بدهید.",
+          "با دسترسی به جیمیل و تقویم گوگل، دستیار می‌تواند هر صبح قرارهای هم‌زمان و ایمیل‌هایی را که به پاسخ فوری نیاز دارند به شما یادآوری کند. برای دیدن روند کار هم می‌توانید به بخش Activity بروید و هر وقت لازم بود خودتان ادامهٔ کار را به دست بگیرید."
+        ]
+      },
+      {
+        "heading": "آیا جمینای خودش خرید را نهایی می‌کند؟",
+        "paragraphs": [
+          "می‌توانید از جمینای بخواهید قیمت کالایی را زیر نظر بگیرد تا وقتی تخفیف خورد، با Google Pay آن را بخرید. طبق توضیح گوگل، برای کارهای مهمی مثل نهایی کردن خرید یا ارسال پیام، امکان تأیید با صدا یا یک لمس وجود دارد. اگر فقط دنبال قیمت هستید، از ابتدا بگویید «قیمت‌ها رو مقایسه کن و قبل از خرید نتیجه رو بهم نشون بده»."
+        ]
+      },
+      {
+        "heading": "این امکانات در کدام کشورها فعال‌اند؟",
+        "paragraphs": [
+          "عرضهٔ تدریجی و رایگان بخش Agent برای کاربران واجد شرایط در آمریکا، کانادا، استرالیا و کرهٔ جنوبی آغاز شده است. این بخش در اندروید، iOS، وب، مک و ویندوز عرضه می‌شود.",
+          "به گفتهٔ گوگل، تماس تلفنی فقط در آمریکا، کانادا، استرالیا و نیوزیلند در دسترس است. پرداخت از طریق Google Pay در این دستیار فعلاً فقط در آمریکا فعال است. ایران در فهرست اولیهٔ عرضه نیست و گوگل تاریخ مشخصی برای دسترسی کاربران ایرانی اعلام نکرده است."
+        ]
+      }
+    ],
+    "tags": [
+      "گوگل",
+      "هوش مصنوعی",
+      "Gemini Agent",
+      "جمینای",
+      "Google Pay"
+    ],
+    "sourceLabel": "منبع خبر و جزئیات دسترسی در اطلاعیهٔ رسمی گوگل",
+    "seoTitle": "Gemini Agent گوگل به‌جای شما تماس می‌گیرد و نوبت رزرو می‌کند",
+    "seoDescription": "دستیار تازهٔ گوگل چطور با فروشگاه‌ها تماس می‌گیرد و خرید را پیگیری می‌کند؟ تفاوت کشورهای عرضهٔ Gemini Agent با فهرست تماس و پرداخت را بخوانید.",
+    "alt": "گوشی تلفن سبز بالای موبایلی با نشان جمینای و یک ساک خرید کوچک کنار آن",
+    "caption": "تصویر مفهومی تماس و خرید با دستیار گوگل، ساخته‌شده با هوش مصنوعی."
+  },
+  "en": {
+    "title": "Google’s new Gemini Agent can call shops, compare prices and book appointments",
+    "slug": "google-gemini-agent-calls-shopping",
+    "excerpt": "Google is adding a running conversation for everyday errands to Gemini. Where you live determines whether the assistant can call a business or help you check out with Google Pay.",
+    "sections": [
+      {
+        "heading": "“Do you have the battery, and can you fit it today?”",
+        "paragraphs": [
+          "Your laptop battery has failed and you need the machine for a meeting tomorrow morning. Three repair shops list a price online. None says whether it has the right battery on the shelf or a technician free this afternoon.",
+          "On December 14, 2026, Google introduced a new version of Gemini Agent that can make those calls at your request. Google says the assistant can ask businesses about stock, get quotes and book appointments. It brings a summary back to the conversation. For the laptop repair, you could ask for parts and labor separately before deciding which shop to book."
+        ]
+      },
+      {
+        "heading": "What if your afternoon changes?",
+        "paragraphs": [
+          "The new Agent tab keeps errands in one ongoing conversation. If a meeting lands on your calendar while you’re comparing quotes, you can add “I can only get there after four” without repeating the laptop model or explaining the repair again.",
+          "With access to Gmail and Google Calendar, the assistant can also flag overlapping meetings and urgent email in a morning briefing. You can follow a task in Activity and take control of the screen if you want to finish it yourself."
+        ]
+      },
+      {
+        "heading": "Who gives the go-ahead to buy?",
+        "paragraphs": [
+          "You can ask Gemini to watch for a discount and use Google Pay to check out when the price drops. Google says you can confirm important steps, including purchases and outgoing messages, by voice or with a tap. If you only want a quote, a useful instruction is “Compare the total prices and show me the options before buying anything.”"
+        ]
+      },
+      {
+        "heading": "Where can you use it?",
+        "paragraphs": [
+          "Google is rolling out the Agent tab at no charge to eligible users in the United States, Canada, Australia and South Korea. The rollout covers Android, iOS, the web, macOS and Windows.",
+          "The list for phone calls is slightly different. Google names the US, Canada, Australia and New Zealand. Google Pay checkout through the agent is currently limited to the US. Google has not announced a launch date for Iran."
+        ]
+      }
+    ],
+    "tags": [
+      "Google",
+      "Gemini Agent",
+      "AI assistants",
+      "Google Pay",
+      "Gemini"
+    ],
+    "sourceLabel": "Read Google’s announcement and regional availability notes",
+    "seoTitle": "Google’s Gemini Agent can call shops and book appointments",
+    "seoDescription": "How Google’s new Gemini Agent handles calls, quotes, appointments and checkout, and which countries get each feature at launch.",
+    "alt": "A lime-green telephone receiver floats above a smartphone displaying the Gemini logo beside a small shopping bag.",
+    "caption": "AI-generated illustration of Gemini handling calls and shopping requests."
+  }
+}
