@@ -1,0 +1,96 @@
+{
+  "source": "https://www.usb.org/sites/default/files/2022-10/USB-IF%20USB%2080Gbps%20Announcement_FINAL_v2.pdf",
+  "categoryId": "468b9e78-dea4-4dd3-9726-d430462de3fb",
+  "fa": {
+    "title": "نسل جدید USB چقدر سریع است؟ معمای ۸۰ و ۱۲۰ گیگابیت در USB4",
+    "slug": "usb4-v2-80-vs-120-gbps-fa",
+    "excerpt": "فرض کنید می‌خواهید ۱۰۰ گیگابایت ویدئو را روی یک SSD خارجی کپی کنید. آیا با USB4 نسخهٔ ۲ می‌شود این کار را در ۱۰ ثانیه انجام داد؟ پاسخ به تفاوت سرعت درگاه و سرعت واقعی انتقال فایل برمی‌گردد.",
+    "sections": [
+      {
+        "heading": "۱۰۰ گیگابایت در ۱۰ ثانیه؟",
+        "paragraphs": [
+          "روی جعبهٔ یک داک عدد ۸۰ گیگابیت‌برثانیه را می‌بینید، اما موقع کپی فایل، سرعت با گیگابایت‌برثانیه نمایش داده می‌شود. هر بایت هشت بیت است. پس اگر تمام ظرفیت اتصال به فایل شما برسد، در هر ثانیه ۱۰ گیگابایت جابه‌جا می‌شود و انتقال ۱۰۰ گیگابایت روی کاغذ ۱۰ ثانیه طول می‌کشد.",
+          "در عمل، بخشی از ظرفیت صرف اطلاعاتی می‌شود که برای انتقال داده لازم است. سرعت خواندن و نوشتن حافظه هم محدودیت خودش را دارد. اگر SSD مقصد بتواند در تمام مدت با سرعت ۲ گیگابایت‌برثانیه بنویسد، برای همان فایل دست‌کم ۵۰ ثانیه زمان لازم دارید."
+        ]
+      },
+      {
+        "heading": "پس عدد ۱۲۰ از کجا می‌آید؟",
+        "paragraphs": [
+          "در USB4 نسخهٔ ۲، اتصال ۸۰ گیگابیتی می‌تواند هم‌زمان در هر جهت تا ۸۰ گیگابیت‌برثانیه داده جابه‌جا کند. حالا به نمایشگری فکر کنید که تصویر را با وضوح و نرخ نوسازی بالا از لپ‌تاپ می‌گیرد. حجم اطلاعاتی که به سمت نمایشگر می‌رود بسیار بیشتر از اطلاعاتی است که برمی‌گردد.",
+          "در چنین شرایطی، تجهیزات سازگار می‌توانند از حالت اختیاری نامتقارن استفاده کنند. ظرفیت یک جهت به ۱۲۰ گیگابیت‌برثانیه می‌رسد و در جهت برگشت ۴۰ گیگابیت‌برثانیه باقی می‌ماند. مجموع ظرفیت دو جهت همان ۱۶۰ گیگابیت‌برثانیه است. فقط سهم هر طرف عوض می‌شود. بنابراین عدد ۱۲۰ سرعت تضمین‌شدهٔ کپی فایل روی SSD نیست."
+        ]
+      },
+      {
+        "heading": "کابل قبلی را نگه داریم؟",
+        "paragraphs": [
+          "از روی شکل سوکت USB-C نمی‌شود سرعت را تشخیص داد. طبق مشخصات رسمی، کابل‌های پسیو USB-C سازگار با استاندارد ۴۰ گیگابیت‌برثانیه می‌توانند برای اتصال ۸۰ گیگابیتی هم استفاده شوند. کابل پسیو مدار فعالی برای تقویت سیگنال ندارد. برای کابل‌های اکتیو باید پشتیبانی از سرعت ۸۰ گیگابیت‌برثانیه را جداگانه بررسی کنید.",
+          "پیش از خرید کابل تازه، مشخصات همان درگاه لپ‌تاپ، داک و دستگاه مقصد را بخوانید. مثلاً اگر درگاه داک برای اتصال حافظه فقط ۱۰ گیگابیت‌برثانیه ظرفیت دارد، تعویض کابل بین لپ‌تاپ و داک این محدودیت را برطرف نمی‌کند."
+        ]
+      },
+      {
+        "heading": "چرا دوباره از USB4 صحبت می‌شود؟",
+        "paragraphs": [
+          "انجمن USB-IF مشخصات نسخهٔ ۲ را در ۱۸ اکتبر ۲۰۲۲ منتشر کرد. یکی از اتفاق‌های تازه‌تر در ۱۲ اوت ۲۰۲۶ رخ داد. شرکت Teledyne LeCroy عرضهٔ دستگاه Voyager M4120 را اعلام کرد که به مهندسان امکان می‌دهد ارتباط نامتقارن ۱۲۰ گیگابیتی را شبیه‌سازی و بررسی کنند. این ابزار برای آزمایش تجهیزات است و سرعت درگاه‌های موجود را تغییر نمی‌دهد."
+        ]
+      }
+    ],
+    "tags": [
+      "USB4",
+      "USB-C",
+      "انتقال داده",
+      "SSD",
+      "سخت‌افزار"
+    ],
+    "sourceLabel": "مشخصات رسمی USB4 نسخهٔ ۲ در اطلاعیهٔ USB-IF ‏(PDF)",
+    "seoTitle": "سرعت USB4 نسخهٔ ۲ چقدر است؟ تفاوت ۸۰ و ۱۲۰ گیگابیت",
+    "seoDescription": "زمان انتقال ۱۰۰ گیگابایت فایل با USB4 نسخهٔ ۲، کاربرد حالت ۱۲۰ گیگابیتی برای نمایشگر و سازگاری کابل‌های USB-C قبلی را بررسی می‌کنیم.",
+    "alt": "نمای نزدیک از سوکت فلزی USB-C و کابل بافته‌شدهٔ مشکی با رگه‌های نور سبز",
+    "caption": "تصویرسازی مفهومی کابل USB-C با هوش مصنوعی."
+  },
+  "en": {
+    "title": "USB4 Version 2.0 explained: Why both 80 and 120 Gbps can be right",
+    "slug": "usb4-v2-80-vs-120-gbps",
+    "excerpt": "Can you copy 100 GB of video to an external SSD in ten seconds? The answer depends on what the number on the USB port measures and how fast the drive can write.",
+    "sections": [
+      {
+        "heading": "What would a ten-second transfer take?",
+        "paragraphs": [
+          "A dock advertises 80 gigabits per second. Your file manager reports gigabytes per second. With eight bits in a byte, the link could carry 10 GB every second if every bit went toward your file. That puts a 100 GB transfer at ten seconds on paper.",
+          "Some of the bandwidth goes to protocol overhead. The source has to read the data and the destination has to write it. If the external SSD tops out at a sustained 2 GB/s, the same transfer takes at least 50 seconds, even with bandwidth to spare."
+        ]
+      },
+      {
+        "heading": "Where do the extra 40 Gbps come from?",
+        "paragraphs": [
+          "An 80 Gbps USB4 Version 2.0 connection can carry up to 80 Gbps in each direction at the same time. Think about a laptop driving a high-resolution monitor at a high refresh rate. The screen receives much more data than it sends back.",
+          "Compatible equipment can use an optional asymmetric mode that allocates up to 120 Gbps in one direction and leaves 40 Gbps for the return path. Add the two directions together and the total stays at 160 Gbps. The split changes. A drive connected to an 80 Gbps port cannot count on a 120 Gbps file transfer."
+        ]
+      },
+      {
+        "heading": "Can you keep your USB-C cable?",
+        "paragraphs": [
+          "The connector shape alone tells you very little about speed. USB-IF says existing passive USB-C cables rated for 40 Gbps can carry an 80 Gbps link. Passive cables have no active circuitry to boost the signal. If you use an active cable, check for explicit 80 Gbps support.",
+          "Before replacing a cable, check the exact laptop port, the dock and the device at the far end. If the dock connects to your SSD through a 10 Gbps port, a faster cable between the laptop and the dock will leave that limit in place."
+        ]
+      },
+      {
+        "heading": "What changed in 2026?",
+        "paragraphs": [
+          "USB-IF published the Version 2.0 specification on October 18, 2022. A more recent development came on August 12, 2026, when Teledyne LeCroy announced the availability of its Voyager M4120. Engineers can use it to emulate and analyze a 120 Gbps asymmetric link. The instrument helps test hardware and leaves the capabilities of existing ports unchanged."
+        ]
+      }
+    ],
+    "tags": [
+      "USB4",
+      "USB-C",
+      "Data transfer",
+      "SSD",
+      "Hardware"
+    ],
+    "sourceLabel": "Read the USB-IF announcement of USB4 Version 2.0 (PDF)",
+    "seoTitle": "USB4 Version 2.0 explained: 80 Gbps vs 120 Gbps",
+    "seoDescription": "How fast can USB4 move 100 GB to an SSD? See how 120 Gbps display mode works and when an existing 40 Gbps USB-C cable can handle 80 Gbps.",
+    "alt": "Close-up of a metal USB-C plug on a braided black cable against green light trails.",
+    "caption": "AI-generated illustration of a USB-C cable."
+  }
+}
