@@ -1,0 +1,102 @@
+{
+  "source": "https://developer.android.com/blog/posts/the-first-beta-of-android-18/",
+  "categoryId": "468b9e78-dea4-4dd3-9726-d430462de3fb",
+  "fa": {
+    "title": "اندروید ۱۸ چه زمانی می‌آید و چه چیزهایی را تغییر می‌دهد؟",
+    "slug": "android-18-beta-features-release-window-fa",
+    "excerpt": "در اولین بتای اندروید ۱۸ می‌توانید موقع ارسال عکس، یک نسخهٔ JPEG از آن بسازید. گوگل همچنین روی بازگشت سریع‌تر به برنامه‌ها و حفظ چیدمان پنجره‌ها در حالت دسکتاپ کار می‌کند.",
+    "sections": [
+      {
+        "heading": "اندروید ۱۸ چه زمانی به گوشی‌ها می‌رسد؟",
+        "paragraphs": [
+          "گوگل در دسامبر ۲۰۲۶ اولین نسخهٔ آزمایشی اندروید ۱۸ را منتشر کرد. طبق برنامهٔ فعلی، انتشار نسخهٔ اصلی برای سه‌ماههٔ دوم ۲۰۲۷، یعنی از آوریل تا ژوئن، در نظر گرفته شده است. زمان دریافت به‌روزرسانی روی گوشی شما به سازنده و مدل دستگاه بستگی دارد.",
+          "شاید در خبرها به فوریهٔ ۲۰۲۷ هم برخورده باشید. گوگل قصد دارد تا آن زمان رابط‌های برنامه‌نویسی اندروید ۱۸ را نهایی کند تا توسعه‌دهندگان فرصت داشته باشند برنامه‌هایشان را پیش از عرضهٔ عمومی آزمایش کنند. سه تغییری که در ادامه می‌خوانید مربوط به اولین بتاست و ممکن است تا انتشار نهایی تغییر کند."
+        ]
+      },
+      {
+        "heading": "عکس را همان‌جا به JPEG تبدیل کنید",
+        "paragraphs": [
+          "فرض کنید برای ثبت درخواست در یک برنامه باید عکس رسید را بارگذاری کنید. عکس روی گوشی با فرمت HEIC ذخیره شده، اما برنامه فقط JPEG می‌پذیرد. تا امروز شاید برای همین کار ساده سراغ یک برنامهٔ تبدیل عکس می‌رفتید.",
+          "در بتای اندروید ۱۸، اگر برنامه از انتخابگر عکس خود اندروید استفاده کند، می‌توانید پیش‌نمایش عکس HEIC یا HEIF را باز کنید و از منو گزینهٔ «Use supported format» را بزنید. اندروید یک نسخهٔ موقت JPEG روی دستگاه می‌سازد و عکس اصلی در گالری دست‌نخورده می‌ماند. این انتخاب برای هر عکس جداست.",
+          "برای برنامه‌نویس‌ها یک نکتهٔ مهم وجود دارد. اگر تبدیل بیش از حد طول بکشد، ممکن است انتخابگر همان فایل اصلی را تحویل بدهد. پس بهتر است هنگام آزمایش بخش بارگذاری، هر دو فرمت را امتحان کنید."
+        ]
+      },
+      {
+        "heading": "چرا بعضی برنامه‌ها موقع برگشت از اول باز می‌شوند؟",
+        "paragraphs": [
+          "وسط خواندن یک مطلب، برای جواب دادن به پیامی از برنامه خارج می‌شوید. برمی‌گردید و دوباره صفحهٔ آغازین را می‌بینید. یکی از علت‌های احتمالی این اتفاق کمبود حافظه است.",
+          "گوگل در اندروید ۱۸ برای بعضی سرویس‌هایی که بدون رابط کاربری قابل‌مشاهده کار می‌کنند، محدودیت متغیری در نظر گرفته است. اگر مصرف حافظه از این حد بگذرد، سیستم می‌تواند بخش‌های کم‌استفاده را از رم خارج یا فشرده کند. عبور از این حد به‌تنهایی برنامه را نمی‌بندد. هدف این است که برنامه‌های بیشتری در حافظه بمانند و سریع‌تر باز شوند. نتیجه روی هر دستگاه به میزان رم و برنامه‌های در حال اجرا بستگی دارد."
+        ]
+      },
+      {
+        "heading": "با چرخاندن تبلت، پنجره‌ها کجا می‌روند؟",
+        "paragraphs": [
+          "فرض کنید در حالت دسکتاپ، یک فایل PDF را سمت چپ و دفتر یادداشت را سمت راست باز کرده‌اید. در بتای اندروید ۱۸، وقتی دستگاه را می‌چرخانید، پنجره‌هایی که کنار هم چیده‌اید جای چپ و راستشان را حفظ می‌کنند. سیستم جای پنجره‌های شناور را هم متناسب با ابعاد جدید صفحه تنظیم می‌کند تا در محدودهٔ دید بمانند.",
+          "اگر برای تبلت یا گوشی متصل به نمایشگر برنامه می‌سازید، همین مثال یک آزمایش ساده برای نسخهٔ بعدی اپ شماست. وسط نوشتن یک یادداشت، دستگاه را بچرخانید و ببینید متن، جای نشانگر و موقعیت صفحهٔ PDF حفظ می‌شوند یا نه."
+        ]
+      }
+    ],
+    "tags": [
+      "اندروید ۱۸",
+      "Android 18",
+      "گوگل",
+      "توسعه اندروید",
+      "HEIC",
+      "تبلت"
+    ],
+    "sourceLabel": "معرفی اولین بتای اندروید ۱۸ و برنامهٔ انتشار در وبلاگ رسمی توسعه‌دهندگان اندروید",
+    "seoTitle": "اندروید ۱۸ چه زمانی می‌آید؟ سه قابلیت جدید در اولین بتا",
+    "seoDescription": "زمان احتمالی انتشار اندروید ۱۸ در سال ۲۰۲۷ و سه تغییر اولین بتا را بررسی می‌کنیم. تبدیل HEIC به JPEG، مدیریت رم و چیدمان پنجره‌ها در حالت دسکتاپ.",
+    "alt": "گوشی با عدد ۱۸ روی نمایشگر سبز در کنار نماد اندروید و چند پنجرهٔ شفاف",
+    "caption": "تصویر مفهومی ساخته‌شده با هوش مصنوعی. طرح ربات اندروید برگرفته از اثر گوگل با مجوز Creative Commons Attribution 3.0 است."
+  },
+  "en": {
+    "title": "When is Android 18 coming? Three changes to look for in the first beta",
+    "slug": "android-18-beta-features-release-window",
+    "excerpt": "Android 18 lets you share a JPEG copy of a photo from the system picker. Google is also working on faster app switching and keeping desktop windows in place when you rotate a tablet.",
+    "sections": [
+      {
+        "heading": "When will Android 18 reach your phone?",
+        "paragraphs": [
+          "Google released the first Android 18 beta in December 2026. Its current schedule puts the major release in the second quarter of 2027, between April and June. When the update reaches your phone will depend on the manufacturer and model.",
+          "February 2027 is another date worth understanding. Google is aiming to finalize the platform APIs then, giving developers time to test their apps before the public release. The three changes below come from the first beta and may evolve before launch."
+        ]
+      },
+      {
+        "heading": "Send a JPEG without converting the original",
+        "paragraphs": [
+          "Imagine uploading a receipt to an expense app. Your phone saved the photo as a HEIC file, but the app accepts only JPEGs. Until now, that might have meant opening a separate converter just to submit the claim.",
+          "In the Android 18 beta, an app that opens the system Photo Picker gives you another option. Preview a HEIC or HEIF photo and choose “Use supported format” from the menu. Android creates a temporary JPEG on the device and leaves the original in your gallery untouched. You choose which photos to convert individually.",
+          "There is one catch for developers. If conversion times out, the picker can return the original file. Test the upload flow with both formats."
+        ]
+      },
+      {
+        "heading": "Why do some apps start over when you switch back?",
+        "paragraphs": [
+          "You leave an article to reply to a message. When you return, the reading app opens at its welcome screen. Memory pressure is one possible reason.",
+          "Google is introducing soft memory limits for certain services running without a visible interface. Above the limit, Android can reclaim or compress seldom-used data. Crossing the threshold alone does not close the app. The goal is to keep more apps in memory so they can resume quickly. How much difference you notice will depend on available RAM and what else is running."
+        ]
+      },
+      {
+        "heading": "Rotate the tablet and keep your windows in place",
+        "paragraphs": [
+          "Picture a PDF tiled on the left and a notebook on the right in desktop mode. In the first beta, the windows keep their left and right positions when you rotate the device. Android also moves floating windows proportionally to keep them within the visible area.",
+          "For developers building for tablets or phones connected to external displays, that setup makes a useful test. Rotate the device halfway through a note. Check whether the draft, cursor position and reading position in the PDF survive the resize."
+        ]
+      }
+    ],
+    "tags": [
+      "Android 18",
+      "Android Beta",
+      "Google",
+      "Photo Picker",
+      "HEIC",
+      "Android development"
+    ],
+    "sourceLabel": "Google’s Android Developers Blog announcement and Android 18 beta timeline",
+    "seoTitle": "Android 18 release window and three features in the first beta",
+    "seoDescription": "Google’s Android 18 release plans for 2027, plus a look at HEIC to JPEG conversion, background memory limits and desktop windows on tablets.",
+    "alt": "A phone displaying 18 beside a green Android head and layered translucent photo windows.",
+    "caption": "AI-generated concept art. The Android robot is adapted from work created and shared by Google under the Creative Commons Attribution 3.0 License."
+  }
+}
