@@ -55,6 +55,21 @@ export function prepare(bundle, image, publishedAt) {
   return {documents,receipt:'editorial-receipt-'+key};
 }
 
+export function revisePersianCopy(current,fa,expected) {
+  const {title,excerpt,seoTitle,seoDescription} = fa;
+  const snapshot = [current.title,current.excerpt,current.seoTitle,current.seoDescription,
+    current.body.map(b=>b.children?.[0]?.text??b.caption)];
+  if (current.language!=='fa' || current.slug.current!==fa.slug.current ||
+      createHash('sha256').update(JSON.stringify(snapshot)).digest('hex')!==expected) {
+    throw Error('Published Persian copy has changed. Check Studio before revising.');
+  }
+  const images = current.body.filter(b=>b._type==='image');
+  let i = 0;
+  const body = fa.body.map(b=>b._type==='image' ? {...b,asset:images[i++]?.asset} : b);
+  if (i!==images.length || images.some(b=>!b.asset?._ref)) throw Error('Image mismatch');
+  return {id:current._id,ifRevisionID:current._rev,set:{title,excerpt,seoTitle,seoDescription,body}};
+}
+
 async function run() {
   const dirs = (await readdir('editorial',{withFileTypes:true})).filter(d=>d.isDirectory());
   if (!dirs.length) return;
@@ -76,7 +91,19 @@ async function run() {
     const bundle=JSON.parse(await readFile(base+'article.json','utf8'));
     const now=new Date().toISOString();
     const {documents,receipt}=prepare(bundle,'pending',now);
-    if (await query('count(*[_id == $receipt])',{receipt})) continue;
+    const previous = await query('*[_id == $receipt][0]{_rev,faCopyUpdated}',{receipt});
+    if (previous) {
+      if (bundle.fa.previousCopyHash && !previous.faCopyUpdated) {
+        const fa = documents[0];
+        const current = await query('*[_id == $id][0]',{id:fa._id});
+        if (!current) continue; // Never recreate unpublished articles.
+        const patch = revisePersianCopy(current,fa,bundle.fa.previousCopyHash);
+        const mutations = [{patch},{patch:{id:receipt,ifRevisionID:previous._rev,set:{faCopyUpdated:true}}}];
+        await request('/data/mutate/production?visibility=sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})});
+        console.log('Revised Persian copy:',dir.name);
+      }
+      continue;
+    }
     for (const doc of documents) {
       if (await query('count(*[_type=="post" && language==$lang && slug.current==$slug])',{lang:doc.language,slug:doc.slug.current})) throw Error('Existing article uses this slug: '+doc.slug.current);
     }
@@ -93,7 +120,7 @@ async function run() {
         if (block._type==='image') block.asset=ref(assets.get(block.asset._ref));
       }
     }
-    const mutations=[...documents.map(create=>({create})),{create:{_id:receipt,_type:'editorialReceipt',source:bundle.source}}];
+    const mutations=[...documents.map(create=>({create})),{create:{_id:receipt,_type:'editorialReceipt',source:bundle.source,...(bundle.fa.previousCopyHash?{faCopyUpdated:true}:{})}}];
     await request('/data/mutate/production?visibility=sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})});
     console.log('Published bilingual pair:',dir.name);
   }

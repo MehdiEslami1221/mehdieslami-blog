@@ -51,3 +51,5 @@ Do not change the portfolio's own CNAME or root DNS records when adding this blo
 ## Editorial illustrations and references
 
 For automatic bilingual imports, keep cover.png next to article.json. An optional section.figure contains file (figure-1.png through figure-99.png), alt and caption. Use the same files in the same order in both languages and localize the text. Each PNG must be at most 5,000,000 bytes. Images are uploaded once per unique filename per bundle and shared between translations. Each locale may include a references array of {label, url} entries using HTTPS. These appear before the primary source link. Keep the primary source stable because it identifies the import receipt.
+
+For a one-time Persian copy edit of an imported article, fa.previousCopyHash pins the prior published text (see revisePersianCopy in scripts/import-editorial.mjs). Only use this for unchanged image order. The importer checks the prior text and revision, reuses the existing image references and marks the receipt faCopyUpdated atomically. Missing posts stay unpublished. Later Studio edits remain authoritative.
