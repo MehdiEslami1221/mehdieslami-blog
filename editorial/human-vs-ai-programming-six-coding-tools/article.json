@@ -1,0 +1,382 @@
+{
+  "source": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+  "categoryId": "baa3892c-c8a9-41c6-ad65-4e7c7f31f151",
+  "fa": {
+    "slug": "human-vs-ai-programming-six-coding-tools-fa",
+    "title": "برنامه‌نویسی انسان در برابر هوش مصنوعی؛ یک باگ و مقایسهٔ شش ابزار کدنویسی",
+    "excerpt": "یک بسته از انبار خارج شده، اما موجودی دو عدد کم شده است. با همین باگ، شش ابزار کدنویسی را مقایسه می‌کنیم و می‌بینیم کجا قضاوت برنامه‌نویس تعیین‌کننده است.",
+    "tags": [
+      "AI",
+      "GitHub Copilot",
+      "Cursor",
+      "Claude Code",
+      "Codex",
+      "Gemini",
+      "Junie"
+    ],
+    "alt": "دست انسان و دست ربات روی دو نیمهٔ صفحه‌کلید",
+    "caption": "چهار تصویر این مقاله با هوش مصنوعی ساخته شده‌اند.",
+    "seoTitle": "مقایسه برنامه‌نویسی انسان و هوش مصنوعی با ۶ ابزار کدنویسی",
+    "sections": [
+      {
+        "heading": "یک بسته، دو رسید و یک واحد گمشده",
+        "paragraphs": [
+          "ساعت شش عصر است و راننده منتظر آخرین بسته است. انباردار دکمهٔ «ثبت خروج» را می‌زند. دایرهٔ کوچک روی نمایشگر می‌چرخد و بعد از چند ثانیه پیام «اتصال قطع شد» ظاهر می‌شود. بار دوم، برنامه شمارهٔ رسید را نشان می‌دهد. راننده با یک بسته می‌رود. آخر شب، انباردار قفسه را دوباره می‌شمارد. از ده بسته، نه بسته مانده و نرم‌افزار عدد هشت را نشان می‌دهد.",
+          "فرض کنید شرح باگ همین یک جمله باشد «وقتی اینترنت ضعیف است، موجودی اشتباه می‌شود.» اگر از یک دستیار کدنویسی بخواهید جلوی دوبار کلیک را بگیرد، احتمالاً خیلی زود یک دکمهٔ غیرفعال و یک نشانگر انتظار تحویل می‌گیرید. برنامه‌نویس عجول هم ممکن است همین راه را انتخاب کند. حالا اگر خود برنامه بدون دخالت کاربر درخواست را تکرار کند چه می‌شود؟",
+          "برای مقایسهٔ انسان و هوش مصنوعی، این سناریوی فرضی را از لحظهٔ گزارش تا بازبینی تغییر دنبال می‌کنیم. دربارهٔ شش ابزار هم می‌پرسیم هر کدام در کدام مرحله به کار می‌آیند و چطور می‌توانیم جوابشان را بررسی کنیم. این مقایسه بر اساس قابلیت‌های مستند ابزارهاست و برای آن مسابقهٔ سرعت برگزار نکرده‌ایم."
+        ],
+        "figure": {
+          "file": "figure-1.png",
+          "alt": "یک بسته و دو نوار رسید در انبار",
+          "caption": "دو درخواست می‌توانند به یک خروج واقعی مربوط باشند."
+        }
+      },
+      {
+        "heading": "اول از انباردار چه می‌پرسید؟",
+        "paragraphs": [
+          "از انباردار بپرسید آیا ممکن است برای یک سفارش، دو بار از یک کالا ارسال کند. اگر پاسخ مثبت باشد، راه‌حل سادهٔ «هر شمارهٔ سفارش فقط یک بار» می‌تواند ارسال دوم را بی‌صدا حذف کند. مثلاً از پنج دستگاه سفارش‌داده‌شده، سه دستگاه امروز آماده‌اند و دو دستگاه فردا می‌رسند. هر دو بار به رسید مستقل نیاز داریم.",
+          "اینجا مزیت کسی که با تیم عملیات حرف می‌زند روشن می‌شود. او می‌تواند بفهمد برگه‌ای که کاربر اسکن می‌کند مربوط به کل سفارش است یا یک نوبت ارسال. مدل می‌تواند این سؤال را پیشنهاد بدهد. برای پاسخ، باید گردش کار واقعی را دید. حتی نام متغیر shipmentId هم تضمین نمی‌کند که شناسه در تلاش بعدی ثابت می‌ماند.",
+          "از طرف دیگر، دنبال کردن این شناسه از صفحهٔ اسکن تا صف آفلاین، کلاینت شبکه و لایهٔ ذخیره‌سازی کار وقت‌گیری است. از عامل بخواهید در هر مرحله نام فایل، محل ساخت شناسه و شواهد ماندگاری آن را پیدا کند. اگر جایی را پیدا نکرد، همان قسمت باید با علامت سؤال باقی بماند. این نقشه را می‌توانید در چند دقیقه با رفتن سراغ همان فایل‌ها راستی‌آزمایی کنید."
+        ]
+      },
+      {
+        "heading": "در آن چند ثانیه چه اتفاقی افتاد؟",
+        "paragraphs": [
+          "در روایت ما سرور درخواست اول را پذیرفته، موجودی را از ده به نه رسانده و رسید ۷۳۱ را ذخیره کرده است. درست در مسیر برگشت، پاسخ گم می‌شود. موبایل فقط می‌داند که جوابی نگرفته است. برایش فرقی نمی‌کند درخواست اصلاً به سرور نرسیده یا کار تمام شده و جواب از دست رفته است.",
+          "برای هر نوبت خروج، پیش از اولین ارسال یک شناسهٔ پایدار بسازید و کنار اطلاعات همان عملیات در صف محلی ذخیره کنید. اگر برنامه بسته شد، ارسال مجدد باید با همان شناسه انجام شود. برای خروج واقعی بعدی شناسهٔ تازه بسازید، حتی اگر کالا و تعداد دقیقاً یکسان باشند. به خاصیت تکرار یک درخواست بدون اثر جانبی اضافه، idempotency می‌گویند.",
+          "فرض کنیم رسید و موجودی در یک پایگاه دادهٔ رابطه‌ای هستند. برای ترکیب شناسهٔ انبار و شناسهٔ عملیات، قید یکتا تعریف کنید. گرفتن حق اجرای عملیات، کم کردن مشروط موجودی و ذخیرهٔ نتیجه را در یک تراکنش انجام دهید. اگر یک درخواست هم‌زمان دیگر به همان کلید رسید، باید مطابق رفتار پایگاه داده منتظر تعیین تکلیف اجرای اول بماند یا دوباره تلاش کند. بعد از ثبت موفق، همان رسید ۷۳۱ را برگردانید.",
+          "یک نکتهٔ ظریف هم هست. اگر کسی با همان شناسه این بار تعداد دو را فرستاد، برگرداندن رسید قبلی می‌تواند خطای کاربر را مخفی کند. مشخصات مؤثر درخواست را با مقادیر ذخیره‌شده بسنجید و در صورت اختلاف، پیام تعارض بدهید. این تصمیم را در قرارداد API بنویسید تا نفر بعدی برای رفع یک خطای ظاهری، آن را حذف نکند."
+        ]
+      },
+      {
+        "heading": "یک درخواست بهتر برای دستیار کدنویسی",
+        "paragraphs": [
+          "اگر دستیار را با عبارت «این باگ را درست کن» به سراغ مخزن بفرستید، خودش باید حدس بزند چه چیزی را موفقیت حساب می‌کنید. من کار را با این درخواست شروع می‌کنم و تا روشن شدن نتیجه، اجازهٔ ویرایش نمی‌دهم.",
+          "«مسیر ثبت خروج را از لمس دکمه تا ثبت تراکنش دنبال کن. فرض کن پاسخ بعد از ثبت موفق گم می‌شود و کاربر برنامه را می‌بندد. محل ساخت و ذخیرهٔ شناسه را با مسیر فایل و نام تابع نشان بده. مشاهدات را از حدس‌ها جدا کن. یک تست پیشنهاد بده که در نسخهٔ فعلی شکست بخورد. فعلاً فایلی را تغییر نده.»",
+          "پاسخ خوب ممکن است فقط سه خط باشد. مثلاً اگر عامل نشان دهد که سازندهٔ درخواست در هر تلاش یک UUID جدید می‌سازد، حالا می‌دانیم چرا افزودن یک قید یکتا روی سرور به‌تنهایی کافی نیست. قبل از قبول این توضیح بررسی کنید که سازنده واقعاً در هر تلاش فراخوانی می‌شود یا فقط هنگام ساخت اولیهٔ پیام."
+        ],
+        "figure": {
+          "file": "figure-2.png",
+          "alt": "جعبه‌ابزاری با نمایشگر، صفحه‌کلید و ذره‌بین",
+          "caption": "ابزار را بر اساس کاری انتخاب کنید که بیشترین زمان را از تیم می‌گیرد."
+        }
+      },
+      {
+        "heading": "GitHub Copilot برای تیمی که کارش از یک Issue شروع می‌شود",
+        "paragraphs": [
+          "اگر همین حالا در حال نوشتن تست هستید، پیشنهاد درون ویرایشگر برای ساخت دادهٔ نمونه و تکمیل بررسی‌ها مفید است. کار ظریف را خودتان انجام دهید و قبل از پذیرش پیشنهاد مشخص کنید چه چیزی باید برابر باشد. برابر بودن کد وضعیت دو پاسخ کافی نیست. شمارهٔ رسید هر دو و مقدار موجودی نهایی را هم بررسی کنید.",
+          "اگر کار از قبل در GitHub ثبت شده، می‌توانید مسئله‌ای محدود مثل افزودن تست بازگشت باگ را به عامل کدنویسی بسپارید و تغییرات پیشنهادی را در Pull Request بررسی کنید. مزیت این مسیر برای تیمی که آنجا بازبینی می‌کند، کنار هم ماندن شرح خطا، تغییرات و گفت‌وگوست. هزینه‌اش برای اصلاحی دوخطی ممکن است بیشتر از نوشتن مستقیم همان تست باشد."
+        ]
+      },
+      {
+        "heading": "Cursor یا Grok Build برای دنبال کردن تغییر در چند فایل",
+        "paragraphs": [
+          "اگر هنوز نام Cursor را جست‌وجو می‌کنید، این محصول از ۳۰ نوامبر ۲۰۲۶ با نام Grok Build معرفی می‌شود. در مثال انبار، وقتی کد موبایل و سرور را در محیط کار دارید، از عامل بخواهید تمام نقاطی را پیدا کند که شناسهٔ خروج را می‌سازند، کپی می‌کنند یا کنار می‌گذارند. امکان جست‌وجو، ویرایش و اجرای فرمان در همین مسیر مفید است.",
+          "تفاوت مهم با تکمیل یک خط این است که یک فرض اشتباه حالا می‌تواند هم‌زمان وارد چند فایل شود. اگر عامل فیلدی را در هر دو سمت تغییر داد و همهٔ تست‌ها سبز شدند، یک بار هم درخواست ضبط‌شده و بی‌نام‌ونشان نسخهٔ قدیمی موبایل را به سرور جدید بدهید. کاربران انبار لزوماً همان روز اپلیکیشن را به‌روز نمی‌کنند."
+        ]
+      },
+      {
+        "heading": "Claude Code برای وقتی که سرنخ در خروجی تست است",
+        "paragraphs": [
+          "وقتی با یک فرمان می‌توانید خطا را بازتولید کنید، کار در ترمینال جذاب می‌شود. در Claude Code می‌توانید از عامل بخواهید فایل‌های مرتبط را بخواند، تست هدف را اجرا کند، شکست اولیه را نشان بدهد و بعد از یک تغییر کوچک همان فرمان را تکرار کند. اگر اجرای کل پروژه طولانی است، همین چرخهٔ کوتاه نقطهٔ شروع خوبی است.",
+          "به تفاوت «تست اجرا شد» و «فرمان با موفقیت تمام شد» توجه کنید. گاهی فیلتر نام تست با هیچ موردی منطبق نیست. در گزارش، نام تست، تعداد موارد اجراشده و دلیل شکست اولیه را بخواهید. برای این مثال، انتظار داریم قبل از اصلاح عدد هشت را ببینیم. خطای اتصال به پایگاه داده شاهدی برای باگ ما نیست."
+        ]
+      },
+      {
+        "heading": "OpenAI Codex برای دو تحقیق مستقل",
+        "paragraphs": [
+          "فرض کنید دو سؤال داریم. آیا صف موبایل بعد از بسته شدن برنامه شناسه را نگه می‌دارد؟ آیا سرور دو درخواست هم‌زمان را درست مدیریت می‌کند؟ در Codex می‌توانید این دو بررسی را به کارهای ابری جداگانه بسپارید. هر کدام محیط مستقل خودش را دارد و می‌تواند شواهد یا تغییر پیشنهادی ارائه کند.",
+          "استقلال محیط‌ها یک هزینهٔ پنهان هم دارد. شاید یک عامل شناسه را در سربرگ HTTP و دیگری در بدنهٔ درخواست جست‌وجو کند. قبل از شروع، یک نمونهٔ مشترک از درخواست و پاسخ به هر دو بدهید. در پایان هم یک تست سرتاسری اجرا کنید. اگر محیط ابری شبیه‌ساز یا پایگاه دادهٔ لازم را نداشته، آن بخش همچنان بررسی‌نشده است."
+        ]
+      },
+      {
+        "heading": "Gemini در Android Studio برای چیزی که کاربر می‌بیند",
+        "paragraphs": [
+          "ممکن است موجودی کاملاً درست باشد اما کاربر به‌خاطر پیام «ناموفق» دوباره یک خروج تازه بسازد. در حالت عاملِ Android Studio می‌توان از Gemini برای استقرار برنامه روی دستگاه متصل و بررسی صفحه کمک گرفت. این بار به‌جای ردیابی تابع، وضعیت‌هایی را دنبال کنید که انباردار از لحظهٔ لمس دکمه تا بازگشت شبکه می‌بیند.",
+          "بین «سرور خروج را رد کرده» و «هنوز نتیجه را نمی‌دانیم» فرق مهمی وجود دارد. برای حالت دوم، متنی مثل «در حال بررسی وضعیت ارسال» به همراه امکان پیگیری همان عملیات را امتحان کنید. بعد از بستن و باز کردن اپ، بررسی کنید کاربر به همان رسید می‌رسد. برای اطمینان از تعداد کسرها همچنان باید دادهٔ سرور را بخوانید."
+        ]
+      },
+      {
+        "heading": "JetBrains Junie برای بازبینی یک سرویس جاوا",
+        "paragraphs": [
+          "اگر روزتان را در IntelliJ IDEA می‌گذرانید و سرویس را با Spring نوشته‌اید، با Junie از همان پروژه شروع کنید. بخواهید مسیر فراخوانی از کنترلر تا مخزن داده را پیدا کند و برای مرز تراکنش یک تست یکپارچه پیشنهاد دهد. در این گردش کار می‌توانید از روی تغییرات به تعریف متدها بروید و فرض‌های عامل را با کد واقعی تطبیق دهید.",
+          "اگر تست پیشنهادی مخزن داده را شبیه‌سازی کرده، هنوز معلوم نیست قید یکتا هنگام رقابت دو اتصال چه رفتاری دارد. از دو اتصال مستقل به همان نوع پایگاه دادهٔ محیط عملیاتی در یک محیط آزمایشی استفاده کنید. انتخاب ابزار در این مرحله بیشتر به دسترسی به زیرساخت تست و عادت تیم به محیط توسعه بستگی دارد."
+        ],
+        "figure": {
+          "file": "figure-3.png",
+          "alt": "برنامه‌نویس در حال بررسی کد کنار بستهٔ ارسالی",
+          "caption": "هنگام بازبینی، تعداد رسیدها را با تعداد خروج‌های واقعی تطبیق دهید."
+        }
+      },
+      {
+        "heading": "پنج آزمایش قبل از تأیید تغییر",
+        "paragraphs": [
+          "۱. پاسخ اول را بعد از ثبت تراکنش حذف کنید. درخواست را با همان کلید تکرار کنید. با موجودی اولیهٔ ده، باید یک رسید، یک رکورد خروج و موجودی نه داشته باشید.",
+          "۲. همان درخواست را از دو اتصال هم‌زمان بفرستید. مطمئن شوید هر دو واقعاً به نقطهٔ رقابت رسیده‌اند. اجرای پشت سر هم دو درخواست، این وضعیت را پوشش نمی‌دهد.",
+          "۳. کلید را نگه دارید و تعداد را تغییر دهید. تعارض باید قابل تشخیص باشد و مقدار موجودی بعد از درخواست اول ثابت بماند.",
+          "۴. حالا با دو شناسهٔ مستقل برای یک کالا دو خروج واقعی ثبت کنید. اگر از ده واحد شروع کرده‌اید و هر بار یک واحد خارج می‌شود، این بار جواب درست هشت است. این تست راه‌حلی را که هر درخواست مشابه را حذف می‌کند کنار می‌زند.",
+          "۵. فقط یک واحد باقی بگذارید و دو خروج مستقل را هم‌زمان اجرا کنید. تنها یکی باید موفق شود. اینجا مسئلهٔ تازه‌ای داریم. حتی اگر تکرار کاملاً مهار شده باشد، رقابت دو مشتری بر سر آخرین کالا همچنان می‌تواند موجودی را منفی کند."
+        ]
+      },
+      {
+        "heading": "چرا یک پژوهش می‌گوید سریع‌تر و دیگری می‌گوید کندتر؟",
+        "paragraphs": [
+          "در آزمایشی که در سال ۲۰۲۳ منتشر شد، از برنامه‌نویس‌ها خواستند یک سرور HTTP با جاوااسکریپت پیاده کنند. گروهی که به GitHub Copilot دسترسی داشت کار را ۵۵٫۸ درصد سریع‌تر تمام کرد. محدودهٔ تمرین روشن بود و زمان پایان را می‌شد به‌سادگی مقایسه کرد.",
+          "در پژوهش METR روی ابزارهای اوایل ۲۰۲۵، شانزده توسعه‌دهندهٔ باتجربه روی ۲۴۶ مسئلهٔ واقعی در پروژه‌های متن‌بازی کار کردند که سال‌ها با آن‌ها آشنا بودند. وقتی اجازهٔ استفاده از هوش مصنوعی داشتند، به‌طور میانگین ۱۹ درصد بیشتر زمان صرف کردند. در گزارش تکمیلی فوریهٔ ۲۰۲۶ هم METR توضیح داد که انتخاب افراد و کارهایی که حاضرند بدون ابزار انجام دهند، برآورد اثر ابزارهای جدید را دشوار کرده است.",
+          "این دو عدد را کنار باگ انبار بگذارید. نوشتن یک کلاینت کوچک برای فرستادن دو درخواست، به تمرین اول نزدیک است. فهمیدن اینکه تغییر قرارداد ارسال، کدام نسخه‌های قدیمی را از کار می‌اندازد، بیشتر شبیه نگهداری یک پروژهٔ قدیمی است. این تشبیه به انتخاب معیار کمک می‌کند. هیچ‌کدام از آن درصدها پیش‌بینی قابل اتکایی برای تیم شما نیست."
+        ]
+      },
+      {
+        "heading": "برای پروژهٔ خودتان چطور انتخاب کنید؟",
+        "paragraphs": [
+          "از کاری شروع کنید که هفتهٔ قبل واقعاً وقتتان را گرفت. اگر بیشتر زمان صرف رفت‌وبرگشت میان فایل‌ها شده، یک عامل آشنا با محیط توسعه را امتحان کنید. اگر بیشتر معطل بازتولید باگ بوده‌اید، اول یک فرمان تست قابل تکرار بسازید. ابزار گران‌تر نمی‌تواند جای خالی یک سناریوی قابل بازتولید را پر کند.",
+          "چند کار هم‌سطح را به‌صورت تصادفی بین دو روش تقسیم کنید. یک بار با ابزار و یک بار بدون آن، روی کارهای متفاوت اما مشابه. تکرار همان مسئله به نفع روش دوم تمام می‌شود، چون جواب را می‌دانید. زمان فعال برنامه‌نویس، زمان انتظار، دقیقه‌های بازبینی همکار و تعداد اصلاحات بعد از ادغام را جداگانه ثبت کنید. تعرفه و محدودیت مصرف پلن موردنظر را هم کنار این اعداد بگذارید.",
+          "فرض کنید نوشتن تغییر از ۴۰ دقیقه به ۱۵ دقیقه رسیده اما بازبینی از ۱۰ دقیقه به ۴۰ دقیقه افزایش یافته است. در این مثال فرضی، تیم برای کدی که زودتر آماده شده پنج دقیقه بیشتر کار کرده است. اگر تغییر در پس‌زمینه اجرا می‌شود و شما به کار دیگری می‌رسید، زمان انتظار و زمان کار انسانی را جدا نگه دارید.",
+          "قبل از اتصال مخزن، بررسی کنید چه فایل‌هایی از دستگاه خارج می‌شوند، داده‌ها تحت چه شرایطی نگهداری می‌شوند و کدام فرمان‌ها به تأیید شما نیاز دارند. برای همین باگ، یک سفارش ساختگی با دو درخواست کافی است. ارسال لاگ خام مشتری یا دادن دسترسی به پایگاه دادهٔ اصلی کمکی به این آزمایش نمی‌کند."
+        ]
+      },
+      {
+        "heading": "آخر شب چه کسی باید جواب عدد هشت را بدهد؟",
+        "paragraphs": [
+          "اگر قرار باشد این باگ را فردا به یک همکار تازه‌وارد تحویل بدهید، از او بخواهید توضیح بدهد چرا در آزمایش اول عدد هشت نشانهٔ خرابی است و در آزمایش چهارم دقیقاً همان چیزی است که می‌خواهیم. اگر بتواند از روی رسیدها و شناسه‌ها جواب بدهد، بخش مهمی از دانش تیم را در کد و تست‌ها ثبت کرده‌اید.",
+          "تقسیم کار پیشنهادی من همین‌جاست. از هوش مصنوعی بخواهید مسیرها را پیدا کند، فرضیه‌های رقیب بسازد و برای رد کردنشان تست بنویسد. تصمیم دربارهٔ اینکه یک خروج واقعی چیست و چه شواهدی برای انتشار کافی است، بر عهدهٔ تیمی می‌ماند که باید فردا صبح پاسخ‌گوی انباردار باشد."
+        ]
+      },
+      {
+        "heading": "منابع و مستندات",
+        "paragraphs": [
+          "برای بررسی روش پژوهش‌ها و امکانات هر ابزار، این منابع را ببینید."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "url": "https://docs.github.com/en/copilot/get-started/features",
+        "label": "GitHub Copilot"
+      },
+      {
+        "url": "https://cursor.com/docs/agent/overview",
+        "label": "Grok Build Agent"
+      },
+      {
+        "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+        "label": "اطلاعیهٔ تغییر نام Cursor"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/overview",
+        "label": "Claude Code"
+      },
+      {
+        "url": "https://openai.com/index/introducing-codex/",
+        "label": "OpenAI Codex"
+      },
+      {
+        "url": "https://developer.android.com/studio/gemini/features",
+        "label": "Gemini in Android Studio"
+      },
+      {
+        "url": "https://support.jetbrains.com/hc/en-us/articles/40036350697234-What-is-Junie",
+        "label": "JetBrains Junie"
+      },
+      {
+        "url": "https://arxiv.org/abs/2302.06590",
+        "label": "آزمایش کنترل‌شدهٔ GitHub Copilot"
+      },
+      {
+        "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+        "label": "گزارش تکمیلی METR در سال ۲۰۲۶"
+      }
+    ],
+    "sourceLabel": "پژوهش METR دربارهٔ بهره‌وری برنامه‌نویسان در سال ۲۰۲۵",
+    "seoDescription": "یک بسته از انبار خارج شده، اما موجودی دو عدد کم شده است. با همین باگ، شش ابزار کدنویسی را مقایسه می‌کنیم و می‌بینیم کجا قضاوت برنامه‌نویس تعیین‌کننده است."
+  },
+  "en": {
+    "slug": "human-vs-ai-programming-six-coding-tools",
+    "title": "Human vs. AI programming: six coding tools, one stubborn bug",
+    "excerpt": "One box leaves the warehouse, but two disappear from inventory. Follow a lost response through six AI coding workflows and see how to measure the cost of a fix.",
+    "tags": [
+      "AI",
+      "GitHub Copilot",
+      "Cursor",
+      "Claude Code",
+      "Codex",
+      "Gemini",
+      "Junie"
+    ],
+    "alt": "Human and robotic hands on a split keyboard",
+    "caption": "All four illustrations in this article were generated with AI.",
+    "seoTitle": "Human vs. AI programming: six coding tools compared",
+    "sections": [
+      {
+        "heading": "One box, two receipts, one missing unit",
+        "paragraphs": [
+          "It’s six in the evening and the driver is waiting for the last parcel. The warehouse clerk taps Dispatch. A spinner turns for a few seconds, then the scanner reports a lost connection. The second attempt returns a receipt. The driver leaves with one box. At closing time the clerk counts the shelf twice. Nine of the original ten boxes are still there. The system says eight.",
+          "Imagine a one-line bug report that says “Stock counts drift when the connection is flaky.” Ask a coding assistant to prevent double taps and you may get a disabled button and a progress indicator in seconds. A developer in a hurry might make the same choice. What happens when the app itself retries the request without anyone touching the screen?",
+          "We’ll follow this fictional incident from the first report to code review. Along the way we’ll look at six coding tools, where each fits and how to check its work. The comparisons use documented features. No timed contest between products took place."
+        ],
+        "figure": {
+          "file": "figure-1.png",
+          "alt": "One parcel and twin receipt strips at a warehouse",
+          "caption": "Two requests can describe a single dispatch."
+        }
+      },
+      {
+        "heading": "What would you ask the clerk first?",
+        "paragraphs": [
+          "Ask whether a single order can produce two legitimate shipments of the same item. If the answer is yes, a seemingly tidy rule allowing one receipt per order can silently discard the second shipment. A customer orders five devices. Three are ready today and the other two arrive tomorrow. Both dispatches need their own receipts.",
+          "Someone who can talk to operations can establish whether the barcode on the paper represents the whole order or one dispatch. A model can suggest that question. Answering it takes evidence from the workflow. Even a variable called shipmentId tells you little about whether its value survives a retry.",
+          "Following that value through the scanner screen, offline queue, network client and storage layer takes patience. Ask an agent to locate each file, show where the ID originates and identify what keeps it stable. Leave a question mark wherever the evidence runs out. You can then check its map by opening a handful of files."
+        ]
+      },
+      {
+        "heading": "What happened during those few seconds?",
+        "paragraphs": [
+          "In our version of events the server accepted the first request, reduced the count from ten to nine and saved receipt 731. The response vanished on the way back. All the phone knows is that it heard nothing. From its perspective a request that never reached the server looks just like a completed operation whose response got lost.",
+          "Create a stable operation ID before the first send and save it alongside the dispatch in the local queue. A retry after an app restart must carry the same ID. The next genuine dispatch gets a fresh ID even if the item and quantity match exactly. The property we want is idempotency. Repeating the request has no additional effect on stock.",
+          "Assume receipts and stock share a relational database. Enforce uniqueness on the warehouse and operation ID together. Claim the operation, conditionally decrement stock and save the result in one transaction. A concurrent caller using the same key should wait for the first transaction to resolve or retry according to the database’s conflict semantics. Once the first attempt commits, return receipt 731 again.",
+          "There’s a subtle twist. If the same ID comes back with a quantity of two, replaying the old receipt can hide an operator error. Compare the meaningful request fields with their stored values and report a conflict if they differ. Write that choice into the API contract so a future maintainer can tell why the check exists."
+        ]
+      },
+      {
+        "heading": "A prompt that leaves room for investigation",
+        "paragraphs": [
+          "Give an assistant “fix this bug” and it has to invent a definition of success. I’d start with a read-only investigation and wait for evidence before allowing edits.",
+          "“Trace dispatch from the button tap to the database commit. Assume the response disappears after a successful commit and the user closes the app. Show the file and function where the ID is created and persisted. Separate observations from guesses. Propose a test that would fail on the current revision. Leave files unchanged for now.”",
+          "A useful answer might be three lines long. If the agent shows that a request builder generates a fresh UUID on every attempt, we know why a unique constraint on the server alone falls short. Before accepting that explanation, check whether the builder actually runs on each retry or just once when the message is created."
+        ],
+        "figure": {
+          "file": "figure-2.png",
+          "alt": "A miniature toolkit with a display, keyboard and magnifier",
+          "caption": "Choose a tool for the task that takes up most of the team’s time."
+        }
+      },
+      {
+        "heading": "GitHub Copilot for a team that starts with an issue",
+        "paragraphs": [
+          "If you’re already writing the test, inline suggestions can fill in fixture data and repetitive assertions. Choose the assertions yourself before accepting a completion. Two matching status codes prove very little. Check that the receipt numbers match and that the final stock count is correct.",
+          "If the bug already lives in GitHub, delegate a narrow issue such as adding regression coverage to the coding agent and inspect the resulting pull request. Teams that review there keep the report, patch and conversation together. For a two-line correction, writing the test yourself may be quicker than preparing the issue and reviewing the handoff."
+        ]
+      },
+      {
+        "heading": "Cursor, now Grok Build, for tracing changes across files",
+        "paragraphs": [
+          "If you still search for Cursor, the product took the name Grok Build on November 30, 2026. With both mobile and server code available in the workspace, ask the agent to find every place that creates, copies or discards the dispatch ID. Search, edits and terminal commands fit naturally into this investigation.",
+          "Compared with completing a single line, a mistaken assumption can now spread across several files at once. If the agent renames a field on both sides and every test passes, replay a sanitized request from the old mobile client against the new server. Warehouse staff may take weeks to install an app update."
+        ]
+      },
+      {
+        "heading": "Claude Code when the clue is in the test output",
+        "paragraphs": [
+          "When a single command reproduces the failure, a terminal workflow is appealing. Ask Claude Code to read the relevant files, run the focused test, show the initial failure and repeat the same command after a small edit. This short loop is especially useful when the full suite takes a long time.",
+          "Look closely at what a successful command actually ran. A name filter can match zero tests. Ask for the test name, execution count and original failure reason. Here we expect to see eight units before the fix. A failure to connect to the database tells us nothing about the double decrement."
+        ]
+      },
+      {
+        "heading": "OpenAI Codex for two independent investigations",
+        "paragraphs": [
+          "Does the mobile queue preserve an ID across restarts? Can the server handle simultaneous submissions? In Codex you can assign these questions to separate cloud tasks. Each has an isolated environment and can return evidence or a proposed patch. The investigations can proceed in parallel.",
+          "Isolation comes at a cost. One agent might expect an HTTP header while the other looks for a field in the request body. Give both the same example request and response up front. Run an end-to-end check once the work comes together. If a cloud environment lacked the emulator or database, that part of the behavior remains unverified."
+        ]
+      },
+      {
+        "heading": "Gemini in Android Studio for what the user sees",
+        "paragraphs": [
+          "Stock may be perfectly accurate until a misleading “Failed” message prompts the clerk to start a brand-new dispatch. Gemini in Android Studio’s agent mode can help deploy the app to a connected device and inspect its screen. Follow the states the clerk sees from the first tap until the network returns.",
+          "A server rejection and an unknown outcome call for different messages. Try “Checking dispatch status” for the second case, with a way to follow the original operation. After closing and reopening the app, check that the user lands on the same receipt. You still need server-side evidence to count stock deductions."
+        ]
+      },
+      {
+        "heading": "JetBrains Junie for inspecting a Java service",
+        "paragraphs": [
+          "If you spend your day in IntelliJ IDEA and maintain a Spring service, start Junie in that project. Ask it to follow the controller call down to the repository and propose an integration test for the transaction boundary. As you review, jump from the changes to the method definitions and check the agent’s assumptions against the actual code.",
+          "A mock repository cannot establish how the unique constraint behaves when two connections compete. Use two independent connections to a test instance of the same database engine you run in production. At this stage the availability of that test infrastructure and the team’s familiarity with the IDE matter a great deal."
+        ],
+        "figure": {
+          "file": "figure-3.png",
+          "alt": "A developer reviewing code beside a parcel",
+          "caption": "During review, match the receipt count to the number of real dispatches."
+        }
+      },
+      {
+        "heading": "Five checks before approving the patch",
+        "paragraphs": [
+          "1. Drop the first response after commit. Retry with the same key. Starting at ten, expect one receipt, one dispatch record and nine units on hand.",
+          "2. Send the same request over two concurrent connections. Verify that both really reach the contested operation. Two sequential calls miss this condition.",
+          "3. Keep the key and change the quantity. Expect an explicit conflict and no change to the stock left after the first request.",
+          "4. Record two legitimate dispatches of the same item with separate IDs. Starting from ten and shipping one each time, the correct answer is now eight. This catches a fix that suppresses every similar-looking request.",
+          "5. Leave one unit in stock and submit two independent dispatches concurrently. Only one should succeed. This is a separate problem. Even perfect retry handling can leave two customers competing for the last item and drive stock below zero."
+        ]
+      },
+      {
+        "heading": "How can one study find a speedup and another a slowdown?",
+        "paragraphs": [
+          "A controlled experiment published in 2023 asked developers to implement an HTTP server in JavaScript. The group with GitHub Copilot finished 55.8% faster. The assignment had a clear boundary and a finish time that was easy to compare.",
+          "In METR’s study of early 2025 tools, 16 experienced developers worked on 246 real issues in open-source repositories they had known for years. When AI use was allowed, they took 19% longer on average. In February 2026 METR also explained how selection effects, including which tasks developers would still do without AI, complicated estimates for newer tools.",
+          "Consider our warehouse again. Writing a small client to send two requests resembles the first exercise. Figuring out which old app versions will break after a contract change looks more like maintaining a mature project. The analogy helps us choose what to measure. Neither percentage reliably forecasts your team’s next sprint."
+        ]
+      },
+      {
+        "heading": "How to choose for your own project",
+        "paragraphs": [
+          "Start with something that actually cost you time last week. If you spent most of it jumping between files, try an agent integrated with your editor. If reproducing the bug consumed the afternoon, build a repeatable test command first. A more expensive subscription won’t conjure a reliable reproduction.",
+          "Randomly assign comparable tasks to assisted and unassisted work. Use different tasks of similar difficulty. Repeating the same problem gives the second method an advantage because you already know the answer. Track hands-on time, waiting time, reviewer minutes and follow-up fixes separately. Include the price and usage limits of the plan you would actually buy.",
+          "Suppose implementation falls from 40 minutes to 15 while review grows from 10 minutes to 40. In this hypothetical example the team spent five extra minutes on a patch that arrived sooner. If an agent works in the background while you handle something else, keep elapsed time separate from human effort.",
+          "Before connecting a repository, check which files leave the device, how data is retained and which commands require approval. A synthetic order and two requests are enough for this experiment. Raw customer logs and production database access add needless exposure."
+        ]
+      },
+      {
+        "heading": "Who can explain the eight at closing time?",
+        "paragraphs": [
+          "Imagine handing this issue to a new teammate tomorrow. Ask why eight means a defect in the first test and exactly the right result in the fourth. If they can answer by looking at receipts and IDs, you’ve captured an important piece of team knowledge in the code and tests.",
+          "That’s where I’d draw the division of labor. Ask AI to trace paths, generate competing explanations and write tests that could disprove them. The team that will answer the clerk’s call tomorrow morning decides what counts as a genuine dispatch and what evidence is enough to ship."
+        ]
+      },
+      {
+        "heading": "Sources and documentation",
+        "paragraphs": [
+          "These links cover the study designs and each product’s documented capabilities."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "url": "https://docs.github.com/en/copilot/get-started/features",
+        "label": "GitHub Copilot"
+      },
+      {
+        "url": "https://cursor.com/docs/agent/overview",
+        "label": "Grok Build Agent"
+      },
+      {
+        "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+        "label": "Cursor’s name change"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/overview",
+        "label": "Claude Code"
+      },
+      {
+        "url": "https://openai.com/index/introducing-codex/",
+        "label": "OpenAI Codex"
+      },
+      {
+        "url": "https://developer.android.com/studio/gemini/features",
+        "label": "Gemini in Android Studio"
+      },
+      {
+        "url": "https://support.jetbrains.com/hc/en-us/articles/40036350697234-What-is-Junie",
+        "label": "JetBrains Junie"
+      },
+      {
+        "url": "https://arxiv.org/abs/2302.06590",
+        "label": "The GitHub Copilot experiment"
+      },
+      {
+        "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+        "label": "METR’s 2026 methodology update"
+      }
+    ],
+    "sourceLabel": "METR’s 2025 developer productivity study",
+    "seoDescription": "One box leaves the warehouse, but two disappear from inventory. Follow a lost response through six AI coding workflows and see how to measure the cost of a fix."
+  }
+}

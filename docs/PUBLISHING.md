@@ -47,3 +47,7 @@ Future-dated published posts become eligible only after their date and a success
 The Pages configuration step provides `base_path` and `base_url`. The build uses these for links, assets, feeds, canonical metadata and the sitemap. The default project URL works before the custom subdomain is connected. After setting a custom domain, re-run the workflow to rebuild for its root path.
 
 Do not change the portfolio's own CNAME or root DNS records when adding this blog. Keep secrets out of workflow logs and preserve the previous successful deployment when content validation fails.
+
+## Editorial illustrations and references
+
+For automatic bilingual imports, keep cover.png next to article.json. An optional section.figure contains file (figure-1.png through figure-99.png), alt and caption. Use the same files in the same order in both languages and localize the text. Each PNG must be at most 5,000,000 bytes. Images are uploaded once per unique filename per bundle and shared between translations. Each locale may include a references array of {label, url} entries using HTTPS. These appear before the primary source link. Keep the primary source stable because it identifies the import receipt.

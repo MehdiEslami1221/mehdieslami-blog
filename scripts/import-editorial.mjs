@@ -30,6 +30,17 @@ export function prepare(bundle, image, publishedAt) {
       body.push(block('h2',line(section.heading,160),body.length));
       if (!Array.isArray(section.paragraphs) || !section.paragraphs.length) throw Error('Empty section');
       for (const text of section.paragraphs) body.push(block('normal',line(text,4000),body.length));
+      if (section.figure) {
+        const {file,alt,caption} = section.figure;
+        if (typeof file !== 'string' || !/^figure-[1-9][0-9]?\.png$/.test(file)) throw Error('Invalid figure filename');
+        body.push({_type:'image', _key:'fig'+body.length, asset:ref(file),
+          alt:line(alt,250), caption:line(caption,250)});
+      }
+    }
+    for (const item of p.references ?? []) {
+      const url = new URL(item.url);
+      if (url.protocol !== 'https:' || url.username || url.password) throw Error('Invalid editorial link');
+      body.push(block('normal',line(item.label,200),body.length,url.href));
     }
     body.push(block('normal',line(p.sourceLabel,200),body.length,source.href));
     return {_type:'post', _id:'editorial-'+key+'-'+lang, language:lang,
@@ -39,6 +50,8 @@ export function prepare(bundle, image, publishedAt) {
       seoDescription:line(p.seoDescription,170), cover:{_type:'image',asset:ref(image),
         alt:line(p.alt,250),caption:line(p.caption,250)}};
   });
+  const figures = documents.map(doc=>doc.body.filter(b=>b._type==='image').map(b=>b.asset._ref));
+  if (figures[0].join() !== figures[1].join()) throw Error('Mismatched figures');
   return {documents,receipt:'editorial-receipt-'+key};
 }
 
@@ -67,10 +80,19 @@ async function run() {
     for (const doc of documents) {
       if (await query('count(*[_type=="post" && language==$lang && slug.current==$slug])',{lang:doc.language,slug:doc.slug.current})) throw Error('Existing article uses this slug: '+doc.slug.current);
     }
-    const png=await readFile(base+'cover.png');
-    if (!png.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')) || png.length>5_000_000) throw Error('Invalid PNG cover');
-    const asset=await request('/assets/images/production',{method:'POST',body:png,headers:{'Content-Type':'image/png'}});
-    for (const doc of documents) doc.cover.asset=ref(asset.document._id);
+    const files = new Set(['cover.png', ...documents[0].body.filter(b=>b._type==='image').map(b=>b.asset._ref)]);
+    const assets = new Map(await Promise.all([...files].map(async file => {
+      const png=await readFile(base+file);
+      if (!png.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex')) || png.length>5_000_000) throw Error('Invalid PNG image');
+      const asset=await request('/assets/images/production',{method:'POST',body:png,headers:{'Content-Type':'image/png'}});
+      return [file,asset.document._id];
+    })));
+    for (const doc of documents) {
+      doc.cover.asset=ref(assets.get('cover.png'));
+      for (const block of doc.body) {
+        if (block._type==='image') block.asset=ref(assets.get(block.asset._ref));
+      }
+    }
     const mutations=[...documents.map(create=>({create})),{create:{_id:receipt,_type:'editorialReceipt',source:bundle.source}}];
     await request('/data/mutate/production?visibility=sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})});
     console.log('Published bilingual pair:',dir.name);
