@@ -1,0 +1,86 @@
+{
+  "source": "https://kodiak.ai/news/interstate-2-0-driverless-trucking",
+  "categoryId": "468b9e78-dea4-4dd3-9726-d430462de3fb",
+  "fa": {
+    "title": "۳۵۲ کیلومتر با کابین خالی؛ کامیون خودران کودیاک بار ایکیا را در تگزاس جابه‌جا کرد",
+    "slug": "kodiak-ikea-driverless-truck-texas-fa",
+    "excerpt": "کامیون خودران کودیاک مسیر بین دالاس و هیوستون را بدون حضور حتی یک نفر در کابین طی کرد. این شرکت می‌گوید حالا هر روز در همین مسیر برای ایکیا بار می‌برد.",
+    "sections": [
+      {
+        "heading": "چه کسی پشت فرمان بود؟",
+        "paragraphs": [
+          "روز ۵ دسامبر ۲۰۲۶، یک کامیون حامل بار ایکیا در بزرگراه بین‌ایالتی ۴۵ تگزاس مسیری به طول ۲۱۹ مایل، معادل حدود ۳۵۲ کیلومتر، را طی کرد. صندلی راننده و صندلی کناری هر دو خالی بودند. در تمام این مسیر، سامانهٔ رانندگی خودکار Kodiak Driver هدایت کامیون را بر عهده داشت.",
+          "دان برنت، بنیان‌گذار کودیاک، ۹ روز بعد خبر این سفر را منتشر کرد. به گفتهٔ او، این نخستین تحویل بار شرکت در بزرگراه بدون حضور ناظر انسانی در کابین بود. کامیون متعلق به کودیاک است و ایکیا از خدمات حمل بار این شرکت استفاده می‌کند."
+        ]
+      },
+      {
+        "heading": "از یک سفر تا برنامهٔ روزانهٔ تحویل بار",
+        "paragraphs": [
+          "در اطلاعیهٔ ۱۴ دسامبر، کلمهٔ «روزانه» اهمیت ویژه‌ای دارد. کودیاک می‌گوید حمل بار بدون راننده برای ایکیا حالا هر روز بین دالاس و هیوستون انجام می‌شود. به گزارش تک‌کرانچ، در زمان اعلام خبر فقط یک کامیون خودران در این مسیر برای ایکیا کار می‌کرد.",
+          "برای درک تفاوت، فرض کنید مسئول تحویل گرفتن بار در یک انبار هستید. باید پیش از رسیدن کامیون، سکوی تخلیه را خالی کنید و نیروهای شیفت را آماده نگه دارید. برای برنامه‌ریزی فردا، دانستن اینکه کامیون یک بار مسیر را با موفقیت طی کرده کافی نیست. باید بدانید در طول یک ماه چند بار به‌موقع رسیده است."
+        ]
+      },
+      {
+        "heading": "سفر بعدی چه چیزی را روشن می‌کند؟",
+        "paragraphs": [
+          "کودیاک پیش از ورود به این مسیر در محیط‌های صنعتی هم سابقهٔ کار داشت. به گفتهٔ شرکت، تابستان گذشته سامانهٔ خودران یکی از کامیون‌های مشتری صنعتی‌اش، اطلس انرژی، ۶۴ روز پیاپی روشن ماند. این عدد مدت روشن بودن سامانه را نشان می‌دهد. از آن نمی‌توان فهمید کامیون چند ساعت در حرکت بوده یا چند محموله را سر وقت رسانده است.",
+          "حالا که سرویس ایکیا شروع شده، دو عدد ارزش پیگیری دارند. از هر صد سفر برنامه‌ریزی‌شده چند سفر بدون نیاز به کمک انسانی به پایان می‌رسد و چند محموله در بازهٔ زمانی مقرر تحویل داده می‌شود؟ کودیاک هنوز در اطلاعیهٔ آغاز این سرویس آماری برای این دو شاخص ارائه نکرده است."
+        ]
+      }
+    ],
+    "tags": [
+      "خودروهای خودران",
+      "هوش مصنوعی",
+      "کامیون خودران",
+      "ایکیا",
+      "Kodiak AI",
+      "حمل‌ونقل"
+    ],
+    "sourceLabel": "اطلاعیهٔ رسمی کودیاک دربارهٔ آغاز حمل بار روزانه برای ایکیا",
+    "seoTitle": "کامیون خودران کودیاک بار ایکیا را ۳۵۲ کیلومتر بدون راننده برد",
+    "seoDescription": "کودیاک سرویس روزانهٔ حمل بار ایکیا را در تگزاس آغاز کرد. کامیون خودران این شرکت ۳۵۲ کیلومتر بین دالاس و هیوستون را با کابین خالی پیمود.",
+    "alt": "کامیون سفید با کابین خالی و تریلر آبی در بزرگراهی در نور طلوع خورشید",
+    "caption": "تصویرسازی با هوش مصنوعی برای این گزارش. این تصویر عکس سفر واقعی کودیاک نیست."
+  },
+  "en": {
+    "title": "352 kilometers with an empty cab: Kodiak starts daily driverless deliveries for IKEA in Texas",
+    "slug": "kodiak-ikea-driverless-truck-texas",
+    "excerpt": "A Kodiak truck carried IKEA freight for 219 miles on Interstate 45 with nobody in the cab. The company says it now runs the Dallas–Houston route every day.",
+    "sections": [
+      {
+        "heading": "Who was behind the wheel?",
+        "paragraphs": [
+          "Both seats were empty when a truck carrying IKEA freight traveled 219 miles (about 352 kilometers) along Interstate 45 in Texas on December 5, 2026. Kodiak Driver, the company’s autonomous driving system, handled the highway trip.",
+          "Nine days later, Kodiak founder Don Burnette announced the company’s first highway delivery without a human safety operator in the cab. Kodiak owns and operates the truck. IKEA is the customer paying it to move freight."
+        ]
+      },
+      {
+        "heading": "The word that matters to a warehouse manager",
+        "paragraphs": [
+          "The key word in the December 14 announcement is “daily.” Kodiak says its driverless freight service for IKEA now runs every day between Dallas and Houston. TechCrunch reported that a single driverless truck was handling IKEA freight on that route at launch.",
+          "Imagine running the receiving dock at the other end. You need to clear a bay and have a crew ready to unload the trailer. One successful trip tells you the truck can make the journey. To plan tomorrow’s shift, you want to know how often it arrived on time over the past month."
+        ]
+      },
+      {
+        "heading": "What should we measure next?",
+        "paragraphs": [
+          "Kodiak already has experience in industrial settings. It says the autonomous system on a truck operated by its customer Atlas Energy Solutions stayed powered on for 64 consecutive days last summer. That figure measures system uptime. It tells us little about how many hours the truck spent moving or how many loads arrived on schedule.",
+          "For the IKEA route, two figures would help put the launch in perspective. Out of every 100 scheduled trips, how many finish without human assistance? And how many loads arrive within the promised delivery window? Kodiak’s launch announcement does not yet give either figure for this service."
+        ]
+      }
+    ],
+    "tags": [
+      "Autonomous trucks",
+      "Physical AI",
+      "IKEA",
+      "Kodiak AI",
+      "Logistics",
+      "Texas"
+    ],
+    "sourceLabel": "Read Kodiak’s announcement of its daily highway service for IKEA",
+    "seoTitle": "Kodiak starts daily driverless IKEA deliveries in Texas",
+    "seoDescription": "A Kodiak truck hauled IKEA freight 219 miles with an empty cab. Daily service on I-45 between Dallas and Houston puts delivery reliability to the test.",
+    "alt": "A white truck with an empty cab hauls a blue trailer along a highway at sunrise.",
+    "caption": "AI-generated illustration of a driverless truck. The image does not depict the actual Kodiak trip."
+  }
+}
